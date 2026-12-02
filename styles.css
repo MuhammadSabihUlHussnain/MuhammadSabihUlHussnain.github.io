@@ -1,0 +1,171 @@
+/* Muhammad Sabih Ul Hussnain: portfolio styles.
+   Mobile first. Base styles target a 360 to 390 px phone.
+   Wider screens add rules at the bottom. No gradients, shadows or animation. */
+
+@font-face { font-family: "IBM Plex Sans"; src: url(fonts/IBMPlexSans-Variable.woff2) format("woff2"); font-weight: 400 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url(fonts/IBMPlexMono-Regular.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+/* Matches Plex Sans metrics so the swap does not move the text. */
+@font-face { font-family: "Plex Fallback"; src: local("Arial"); size-adjust: 101.2%; ascent-override: 101.3%; descent-override: 27.2%; line-gap-override: 0%; }
+
+:root {
+  color-scheme: light dark;
+  --surface: #F2F4F6; --surface-raised: #FFFFFF;
+  --line: #D5DAE0; --line-strong: #7B848F;
+  --ink: #111418; --ink-muted: #5A626C;
+  --signal: #2560F0; --signal-hover: #1A4FCF; --on-signal: #FFFFFF;
+  --live: #15703F;
+  --font-sans: "IBM Plex Sans", "Plex Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --fs-name: 2.125rem;  --lh-name: 1.1;
+  --fs-h2: 1.625rem;    --lh-h2: 1.2;
+  --fs-h3: 1.1875rem;   --lh-h3: 1.3;
+  --fs-lede: 1.25rem;   --lh-lede: 1.45;
+  --fs-body: 1.0625rem; --lh-body: 1.6;
+  --fs-small: .875rem;  --lh-small: 1.45;
+  --fs-mono: .875rem;   --lh-mono: 1.5;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 20px; --space-6: 24px; --space-8: 32px; --space-12: 48px;
+  --space-16: 64px; --space-24: 96px;
+  --gutter: var(--space-5); --section: var(--space-16);
+  --column: 42rem; --measure: 34em; --radius-sm: 3px;
+  --bar-h: 65px; /* sticky bar: 8 + 48 + 8 + 1 hairline */
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #0E1116; --surface-raised: #161A21;
+    --line: #2A313B; --line-strong: #66707E;
+    --ink: #E6E9ED; --ink-muted: #8C96A3;
+    --signal: #5B8CFF; --signal-hover: #82A7FF; --on-signal: #0E1116;
+    --live: #3CC47E;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--surface); color: var(--ink);
+  font: 400 var(--fs-body)/var(--lh-body) var(--font-sans);
+  font-synthesis: none; -webkit-font-smoothing: antialiased;
+  /* Room for the sticky bar so it never hides text. */
+  padding-bottom: calc(var(--bar-h) + env(safe-area-inset-bottom, 0px));
+}
+
+/* One column. The rule sits on the section, the padding on the wrapper,
+   so the hairline matches the text width. */
+.wrap, main, footer {
+  max-width: calc(var(--column) + 2 * var(--gutter)); margin-inline: auto;
+  padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
+}
+main > section, .hero, .foot { padding-block: var(--section); border-top: 1px solid var(--line); }
+main > section:first-child { border-top: 0; }
+.hero { border-top: 0; border-bottom: 1px solid var(--line); padding-top: var(--space-12); padding-bottom: var(--space-12); }
+
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+h1, h2, h3 { font-weight: 600; text-wrap: balance; }
+h1 { font-size: var(--fs-name); line-height: var(--lh-name); letter-spacing: -.015em; }
+h2 { font-size: var(--fs-h2); line-height: var(--lh-h2); letter-spacing: -.01em; }
+h3 { font-size: var(--fs-h3); line-height: var(--lh-h3); }
+h2 + *, h3 + * { margin-top: var(--space-3); }
+p + p { margin-top: var(--space-4); }
+p, li { max-width: var(--measure); }
+em, cite, i { font-style: normal; }
+.lede { font-size: var(--fs-lede); line-height: var(--lh-lede); margin-top: var(--space-6); }
+small, .small { font-size: var(--fs-small); line-height: var(--lh-small); color: var(--ink-muted); }
+.muted { color: var(--ink-muted); }
+.nb { white-space: nowrap; }
+.mono { font: 400 var(--fs-mono)/var(--lh-mono) var(--font-mono); overflow-wrap: anywhere; }
+.status::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: var(--space-2); border-radius: 50%; background: var(--live); }
+strong { font-weight: 600; }
+
+a { color: var(--signal); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+a:hover { color: var(--signal-hover); text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px;
+  padding: 0 var(--space-6); border: 1px solid var(--signal); border-radius: var(--radius-sm);
+  background: var(--signal); color: var(--on-signal);
+  font: 500 var(--fs-body)/1.2 var(--font-sans); text-align: center; text-decoration: none;
+  cursor: pointer; -webkit-appearance: none; appearance: none; transition: background-color .12s;
+}
+.btn:hover { background: var(--signal-hover); border-color: var(--signal-hover); color: var(--on-signal); }
+.btn-quiet { background: transparent; border-color: var(--line-strong); color: var(--ink); }
+.btn-quiet:hover { background: transparent; border-color: var(--ink-muted); color: var(--ink); }
+/* Space stays reserved until the script shows the Copy button, so nothing shifts. */
+.btn[hidden] { display: inline-flex; visibility: hidden; }
+@media (max-width: 47.99em) { .btn { width: 100%; } }
+
+/* Skip link and screen-reader text */
+.skip { position: absolute; left: var(--space-3); top: -100px; z-index: 20; width: auto; }
+.skip:focus { top: var(--space-3); }
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+/* Hero */
+.hero-sub { margin-top: var(--space-4); }
+.avail { margin-top: var(--space-6); }
+.avail + .mono { margin-top: var(--space-1); }
+.cta { margin-top: var(--space-6); max-width: var(--measure); }
+.addr { margin-top: var(--space-3); color: var(--ink); user-select: all; -webkit-user-select: all; }
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); margin-top: var(--space-3); }
+.actions .btn { padding-inline: var(--space-3); min-width: 0; }
+.links { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0 var(--space-6); margin-top: var(--space-3); }
+.links a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+.hero .links { margin-top: var(--space-4); }
+.hint { margin-top: var(--space-2); }
+.hint:empty { margin: 0; }
+.cta > .btn { display: flex; }
+
+/* Infalytics */
+.mark { display: block; width: 40px; height: 40px; margin-bottom: var(--space-4); }
+.mark .m-trace { stroke: var(--ink); } .mark .m-dot { fill: var(--ink); } .mark .m-loop { stroke: var(--signal); }
+.sub { color: var(--ink-muted); margin-top: var(--space-1); }
+.sub + p { margin-top: var(--space-4); }
+
+/* Rows: hairline-separated, no boxes */
+.rows { list-style: none; padding: 0; margin-top: var(--space-6); }
+.rows > li { padding-block: var(--space-6); border-top: 1px solid var(--line); max-width: none; }
+.rows > li:last-child { padding-bottom: 0; }
+.rows h3 { margin-top: var(--space-1); }
+.rows p + p, .rows p + .links, .rows .links + p { margin-top: var(--space-2); }
+.rows .mono + .links, .rows p + .links { margin-top: var(--space-1); }
+.rows .cite { color: var(--ink); margin-top: var(--space-4); }
+
+/* Skills */
+.skills dt { font-weight: 600; margin-top: var(--space-4); }
+.skills dt:first-child { margin-top: 0; }
+.skills dd { color: var(--ink-muted); max-width: var(--measure); }
+h2 + .skills { margin-top: var(--space-6); }
+
+/* Footer */
+.foot { padding-bottom: var(--space-8); }
+.foot .small { margin-top: var(--space-8); }
+.foot .cta { margin-top: var(--space-4); }
+
+/* Sticky bar: phones only */
+.bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+  padding: var(--space-2) max(var(--gutter), env(safe-area-inset-right, 0px)) calc(var(--space-2) + env(safe-area-inset-bottom, 0px)) max(var(--gutter), env(safe-area-inset-left, 0px));
+  background: var(--surface); border-top: 1px solid var(--line);
+}
+.bar .btn { display: flex; }
+/* The footer already shows the address, so on phones the bar carries the button. */
+@media (max-width: 47.99em) { .foot .btn-primary { display: none; } .foot .addr { margin-top: 0; } }
+
+@media (min-width: 48em) {
+  :root {
+    --fs-name: 3.25rem; --fs-h2: 2rem; --fs-h3: 1.25rem; --fs-lede: 1.5rem;
+    --fs-body: 1.125rem; --fs-mono: .9375rem;
+    --gutter: var(--space-8); --section: var(--space-24);
+  }
+  body { padding-bottom: 0; }
+  .bar { display: none; }
+  .hero { padding-top: var(--space-24); padding-bottom: var(--space-24); }
+  .cta > .btn { width: fit-content; }
+  .actions { display: flex; flex-wrap: wrap; }
+  .actions .btn { padding-inline: var(--space-6); }
+  .foot { padding-bottom: var(--space-12); }
+}
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media print { .bar { display: none; } body { padding-bottom: 0; } }
