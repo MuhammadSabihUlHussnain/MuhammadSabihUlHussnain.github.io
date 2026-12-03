@@ -256,7 +256,7 @@ export function FaxbridgeExplorer() {
       </div>
 
       <p className="border-l-2 border-brand pl-3 text-sm">
-        In FaxBridge&apos;s own evaluation report, {right} of {total} faxes were right and{" "}
+        In FaxBridge&apos;s own evaluation report, {right} of {total} checks were right and{" "}
         {confidentlyWrong === 0 ? "none" : confidentlyWrong} {confidentlyWrong === 0 ? "was" : "were"} confidently wrong.
         The pharmacist decides. Nothing is entered in the pharmacy system until then.
       </p>
