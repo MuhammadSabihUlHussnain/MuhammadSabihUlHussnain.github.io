@@ -47,6 +47,39 @@ export function FeaturedProject() {
   );
 }
 
+type Logo = { src?: string; initials?: string; bare?: boolean };
+
+function LogoTile({ logo }: { logo: Logo }) {
+  const tile =
+    "flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border";
+  if (logo.src) {
+    return (
+      <span
+        className={`${tile} ${logo.bare ? "" : "bg-white p-1.5"}`}
+        aria-hidden
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={logo.src}
+          alt=""
+          width={48}
+          height={48}
+          loading="lazy"
+          className={logo.bare ? "size-full object-cover" : "size-full object-contain"}
+        />
+      </span>
+    );
+  }
+  return (
+    <span
+      className={`${tile} bg-white font-mono text-sm font-bold tracking-tight text-[#111418] dark:bg-[#111418] dark:text-white`}
+      aria-hidden
+    >
+      {logo.initials}
+    </span>
+  );
+}
+
 export default function ProjectsSection() {
   return (
     <div className="flex flex-col gap-5">
@@ -58,9 +91,12 @@ export default function ProjectsSection() {
         {DATA.projects.map((p) => (
           <BlurFade key={p.title} inView>
             <article className="flex h-full flex-col gap-3 rounded-2xl border bg-card p-5">
-              <div>
-                <h3 className="text-lg font-semibold tracking-tight">{p.title}</h3>
-                <p className="font-mono text-xs text-muted-foreground">{p.dates}</p>
+              <div className="flex items-center gap-3">
+                <LogoTile logo={p.logo} />
+                <div className="min-w-0">
+                  <h3 className="text-lg font-semibold tracking-tight">{p.title}</h3>
+                  <p className="font-mono text-xs text-muted-foreground">{p.dates}</p>
+                </div>
               </div>
               <div className="flex flex-col gap-2 text-sm leading-relaxed text-muted-foreground">
                 {p.description.map((d) => (

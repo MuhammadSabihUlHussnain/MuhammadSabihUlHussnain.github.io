@@ -82,7 +82,7 @@ export const DATA = {
       dates: "2026",
       description: [
         "I am a member of the Southern Miss RoboSub underwater vehicle team. I built the team website.",
-        "The 2027 robot for IEEE SoutheastCon is in design and build.",
+        "The IEEE SoutheastCon 2027 robot is listed under Projects.",
       ],
       links: [
         {
@@ -142,6 +142,7 @@ export const DATA = {
   projects: [
     {
       title: "Sonar Object Detector",
+      logo: { initials: "SO" },
       dates: "Oct 2026 · Solo project",
       description: [
         "Finds objects in sonar images, in your browser. Images never leave your device.",
@@ -155,7 +156,19 @@ export const DATA = {
       ],
     },
     {
+      title: "FaxBridge",
+      logo: { src: "/logos/faxbridge.svg", bare: true },
+      dates: "Nov 2026 · Hackathon project",
+      description: [
+        "An AI fax desk for independent pharmacies, built at the VOXO Hatchathon 2026. It reads each incoming fax, sorts it by type and runs safety checks.",
+        "The pharmacist decides, and an agent then enters the work in the pharmacy system step by step. The demo uses fictional patients and offices.",
+      ],
+      technologies: ["Python", "Claude API", "OpenEMR"],
+      links: [],
+    },
+    {
       title: "Daybook",
+      logo: { src: "/logos/daybook.svg", bare: true },
       dates: "Oct 2026 · Solo project",
       description: [
         "A daily journal you can type or speak into. It charts where your time and money go. There is no server. Notes are saved to your own Dropbox as Markdown. When you press Refresh, note text goes to the AI you choose.",
@@ -168,6 +181,7 @@ export const DATA = {
     },
     {
       title: "Setup Planner for Mazévo",
+      logo: { src: "/logos/mazevo.png", bare: true },
       dates: "Oct 2026 · Solo project",
       description: [
         "An unofficial browser extension for event crews. It lists what each room must change before the next booking. It is read only, and nothing leaves the browser.",
@@ -177,6 +191,7 @@ export const DATA = {
     },
     {
       title: "Field Survey Drone",
+      logo: { src: "/logos/field-survey-drone.svg", bare: true },
       dates: "Fall 2026 · Group project",
       description: [
         "A drone flies a route over a corn field and flags plants that look diseased. The farmer approves or rejects each zone on a map. The drone and the field are simulated. 16 automated tests run on every push.",
@@ -189,7 +204,19 @@ export const DATA = {
       ],
     },
     {
+      title: "SoutheastCon 2027 robot",
+      logo: { initials: "SC" },
+      dates: "2026 to 2027 · In design and build",
+      description: [
+        "A robot for the IEEE SoutheastCon 2027 \u201cStock Car Race\u201d hardware competition, to be held on April 17, 2027. It is still in design and build.",
+        "So far the work covers the CAD, electrical design, Teensy firmware, Raspberry Pi software and a match simulator.",
+      ],
+      technologies: ["CadQuery", "Teensy 4.1", "Raspberry Pi", "Python"],
+      links: [],
+    },
+    {
       title: "SPEN Lab website",
+      logo: { src: "/logos/spen-lab.png" },
       dates: "Feb 2026",
       description: [
         "The public site for the Security and Privacy of Emerging Networks lab at Southern Miss. I maintain it.",
