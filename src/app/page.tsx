@@ -1,10 +1,12 @@
 import BlurFade from "@/components/magicui/blur-fade";
 import BlurFadeText from "@/components/magicui/blur-fade-text";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import ContactSection from "@/components/section/contact-section";
 import { ContactActions } from "@/components/section/contact-actions";
+import { HeroAvatar } from "@/components/section/hero-avatar";
 import { SectionTitle } from "@/components/section/links";
+import NowSection from "@/components/section/now-section";
 import ProjectsSection from "@/components/section/projects-section";
+import ResearchSection from "@/components/section/research-section";
 import WorkSection from "@/components/section/work-section";
 import { DATA } from "@/data/resume";
 
@@ -13,37 +15,41 @@ const D = 0.04;
 export default function Page() {
   return (
     <main className="relative flex min-h-dvh flex-col gap-14">
-      <section id="hero" className="flex flex-col gap-6">
-        <BlurFade delay={D}>
-          <Avatar className="size-20 rounded-full border bg-brand text-brand-foreground shadow-lg ring-4 ring-muted sm:size-24">
-            <AvatarFallback className="bg-brand text-2xl font-semibold tracking-tight text-brand-foreground">
-              {DATA.initials}
-            </AvatarFallback>
-          </Avatar>
-        </BlurFade>
-        <div className="flex flex-col gap-3">
-          <h1 className="text-balance text-4xl font-semibold tracking-tighter sm:text-5xl">
-            {DATA.name}
-          </h1>
-          <BlurFadeText
-            delay={D * 2}
-            className="text-lg text-muted-foreground sm:text-xl"
-            text={DATA.tagline}
-          />
-          <BlurFade delay={D * 3}>
-            <p className="flex items-start gap-2.5 rounded-xl border bg-card px-4 py-3 text-[15px] leading-snug">
-              <span
-                aria-hidden
-                className="mt-1.5 size-2 shrink-0 rounded-full bg-green-500 shadow-[0_0_0_4px_rgba(34,197,94,0.2)]"
-              />
-              {DATA.availability}
-            </p>
+      <section id="hero" className="relative isolate flex flex-col gap-5">
+        <div
+          aria-hidden
+          className="hero-dots pointer-events-none absolute -top-24 bottom-[-2rem] left-1/2 -z-10 w-screen -translate-x-1/2"
+        />
+        <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-7">
+          <BlurFade delay={D}>
+            <HeroAvatar name={DATA.name} initials={DATA.initials} />
           </BlurFade>
+          <div className="flex flex-col gap-2">
+            <h1 className="text-balance text-4xl font-semibold tracking-tighter sm:text-5xl">
+              {DATA.name}
+            </h1>
+            <BlurFadeText
+              delay={D * 2}
+              className="text-balance text-lg text-muted-foreground sm:text-xl"
+              text={DATA.tagline}
+            />
+          </div>
         </div>
+        <BlurFade delay={D * 3}>
+          <p className="flex items-start gap-2.5 rounded-xl border bg-card px-4 py-3 text-[15px] leading-snug">
+            <span
+              aria-hidden
+              className="mt-1.5 size-2 shrink-0 rounded-full bg-green-500 shadow-[0_0_0_4px_rgba(34,197,94,0.2)]"
+            />
+            {DATA.availability}
+          </p>
+        </BlurFade>
         <BlurFade delay={D * 4}>
           <ContactActions />
         </BlurFade>
       </section>
+
+      <NowSection />
 
       <section id="about" className="flex flex-col gap-3">
         <SectionTitle>About</SectionTitle>
@@ -63,25 +69,7 @@ export default function Page() {
         <WorkSection />
       </section>
 
-      <section id="research" className="flex flex-col gap-4">
-        <SectionTitle>Research and publications</SectionTitle>
-        {DATA.research.map((r) => (
-          <article key={r.title} className="flex flex-col gap-3 rounded-2xl border bg-card p-5">
-            <div>
-              <h3 className="text-lg font-semibold tracking-tight">{r.title}</h3>
-              <p className="font-mono text-xs text-muted-foreground">{r.dates}</p>
-            </div>
-            <div className="flex flex-col gap-2 text-sm leading-relaxed text-muted-foreground">
-              {r.description.map((d) => (
-                <p key={d}>{d}</p>
-              ))}
-            </div>
-            <p className="border-l-2 border-brand/50 pl-3 text-xs leading-relaxed text-muted-foreground">
-              {r.citation}
-            </p>
-          </article>
-        ))}
-      </section>
+      <ResearchSection />
 
       <section id="education" className="flex flex-col gap-4">
         <SectionTitle>Education</SectionTitle>

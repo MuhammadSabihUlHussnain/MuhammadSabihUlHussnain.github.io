@@ -1,11 +1,27 @@
-import { LinkRow } from "@/components/section/links";
+import { Disclosure } from "@/components/section/disclosure";
+import { LinkRow, Tags } from "@/components/section/links";
 import { DATA } from "@/data/resume";
+import { ArrowRightIcon } from "lucide-react";
+
+type Work = {
+  id?: string;
+  company: string;
+  org?: string;
+  title: string;
+  dates: string;
+  summary: string;
+  see?: { before: string; label: string; href: string };
+  more?: readonly string[];
+  tags?: readonly string[];
+  links?: readonly { label: string; href: string }[];
+};
 
 export default function WorkSection() {
+  const work = DATA.work as readonly Work[];
   return (
-    <ol className="relative flex flex-col gap-7 border-l pl-6">
-      {DATA.work.map((w) => (
-        <li key={w.company + w.title} className="relative">
+    <ol className="relative flex flex-col gap-8 border-l pl-6">
+      {work.map((w) => (
+        <li key={w.company + w.title} id={w.id} className="relative scroll-mt-6">
           <span
             aria-hidden
             className="absolute -left-[31px] top-1.5 size-2.5 rounded-full border-2 border-brand bg-background"
@@ -16,12 +32,41 @@ export default function WorkSection() {
             {w.company}
             {w.org ? <span className="text-muted-foreground"> · {w.org}</span> : null}
           </p>
-          <div className="mt-2 flex flex-col gap-2 text-sm leading-relaxed text-muted-foreground">
-            {w.description.map((d) => (
-              <p key={d}>{d}</p>
-            ))}
-          </div>
-          {"links" in w && w.links ? <LinkRow links={w.links} className="mt-2" /> : null}
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{w.summary}</p>
+          {w.see ? (
+            <a
+              href={w.see.href}
+              className="group/see -ml-2 mt-1 inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 text-sm leading-relaxed text-muted-foreground transition-colors hover:bg-brand/10 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand"
+            >
+              <span>
+                {w.see.before}{" "}
+                <span className="font-medium text-brand underline underline-offset-4 group-hover/see:no-underline">
+                  {w.see.label}
+                </span>
+                .
+              </span>
+              <ArrowRightIcon className="size-4 shrink-0 text-brand" aria-hidden />
+            </a>
+          ) : null}
+          {w.tags ? (
+            <div className="mt-3">
+              <Tags items={w.tags} />
+            </div>
+          ) : null}
+          {w.more?.length ? (
+            <Disclosure label={w.title} className="mt-1">
+              {w.more.length > 1 ? (
+                <ul className="flex list-disc flex-col gap-1.5 pl-5 marker:text-brand/60">
+                  {w.more.map((m) => (
+                    <li key={m}>{m}</li>
+                  ))}
+                </ul>
+              ) : (
+                <p>{w.more[0]}</p>
+              )}
+            </Disclosure>
+          ) : null}
+          {w.links ? <LinkRow links={w.links} className="mt-2" /> : null}
         </li>
       ))}
     </ol>

@@ -3,16 +3,17 @@ import { DATA } from "@/data/resume";
 
 export default function ContactSection() {
   return (
-    <div className="relative rounded-2xl border bg-card p-6 sm:p-10">
-      <div className="absolute -top-4 left-1/2 -translate-x-1/2 rounded-xl border bg-primary px-4 py-1">
-        <span className="text-sm font-medium text-background">Contact</span>
-      </div>
-      <div className="flex flex-col items-center gap-4 text-center">
+    <div className="relative overflow-hidden rounded-3xl border border-brand/40 bg-card p-6 shadow-sm sm:p-10">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -top-24 left-1/2 size-64 -translate-x-1/2 rounded-full bg-brand/15 blur-3xl"
+      />
+      <div className="relative flex flex-col items-center gap-5 text-center">
         <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl">
-          Get in touch
+          Let&apos;s talk
         </h2>
-        <p className="max-w-md text-balance text-muted-foreground">
-          Email me about summer internships, full-time roles or Infalytics.
+        <p className="max-w-md text-balance leading-relaxed text-muted-foreground">
+          I am open to summer internships and full-time roles after I graduate in Spring 2027.
         </p>
         <ContactActions center />
         <ul className="flex gap-6 pt-1 text-sm">

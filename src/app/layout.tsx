@@ -93,7 +93,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <Providers>
-          <div className="relative z-10 mx-auto max-w-2xl px-5 pb-32 pt-10 sm:px-6 sm:pb-36 sm:pt-20">
+          <div className="relative z-10 mx-auto max-w-2xl px-5 md:max-w-3xl pb-32 pt-8 sm:px-6 sm:pb-36 sm:pt-20">
             {children}
           </div>
           <Navbar />

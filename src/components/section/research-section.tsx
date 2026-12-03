@@ -1,0 +1,54 @@
+import BlurFade from "@/components/magicui/blur-fade";
+import { Disclosure } from "@/components/section/disclosure";
+import { SectionTitle, Tags } from "@/components/section/links";
+import { DATA } from "@/data/resume";
+
+type Research = {
+  id?: string;
+  title: string;
+  line: string;
+  summary: string;
+  more?: readonly string[];
+  tags?: readonly string[];
+  citation?: string;
+};
+
+export default function ResearchSection() {
+  const research = DATA.research as readonly Research[];
+  return (
+    <section id="research" className="flex scroll-mt-6 flex-col gap-4">
+      <SectionTitle>Research and publications</SectionTitle>
+      {research.map((r) => (
+        <BlurFade key={r.title} inView>
+          <article
+            id={r.id}
+            className="flex scroll-mt-6 flex-col gap-3 rounded-2xl border bg-card p-5"
+          >
+            <div>
+              <h3 className="text-balance text-lg font-semibold leading-snug tracking-tight">
+                {r.title}
+              </h3>
+              <p className="mt-1 font-mono text-xs leading-relaxed text-muted-foreground">
+                {r.line}
+              </p>
+            </div>
+            <p className="text-[15px] leading-relaxed text-foreground/85">{r.summary}</p>
+            {r.tags ? <Tags items={r.tags} /> : null}
+            {r.more?.length ? (
+              <Disclosure label={r.title}>
+                {r.more.map((m) => (
+                  <p key={m}>{m}</p>
+                ))}
+              </Disclosure>
+            ) : null}
+            {r.citation ? (
+              <p className="border-l-2 border-brand/50 pl-3 text-xs leading-relaxed text-muted-foreground">
+                {r.citation}
+              </p>
+            ) : null}
+          </article>
+        </BlurFade>
+      ))}
+    </section>
+  );
+}

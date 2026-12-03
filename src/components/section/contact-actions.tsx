@@ -39,21 +39,32 @@ export function ContactActions({ className, center = false }: { className?: stri
   }
 
   return (
-    <div className={cn("flex w-full flex-col gap-3", className)}>
+    <div
+      className={cn(
+        "flex w-full flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center",
+        center && "sm:justify-center",
+        className
+      )}
+    >
       <a
         href={DATA.contact.mailto}
         className={cn(
           buttonVariants({ size: "lg" }),
-          "h-12 w-full gap-2 rounded-xl bg-brand text-base font-semibold text-brand-foreground hover:bg-brand/90 sm:w-fit sm:px-8", center && "sm:self-center"
+          "h-12 w-full gap-2 rounded-xl bg-brand text-base font-semibold text-brand-foreground hover:bg-brand/90 sm:w-fit sm:px-8"
         )}
       >
-        <MailIcon className="size-5" aria-hidden />
+        <MailIcon className="size-5 shrink-0" aria-hidden />
         Email me
       </a>
-      <p className={cn("break-all font-mono text-sm text-muted-foreground sm:break-normal", center && "text-center")}>
+      <p
+        className={cn(
+          "order-2 break-all font-mono text-sm text-muted-foreground sm:order-3 sm:basis-full sm:break-normal",
+          center && "text-center"
+        )}
+      >
         {DATA.contact.email}
       </p>
-      <div className={cn("grid grid-cols-2 gap-3 sm:flex", center && "sm:justify-center")}>
+      <div className="order-3 grid grid-cols-2 gap-3 sm:order-2 sm:flex">
         <button
           type="button"
           onClick={copyEmail}
@@ -63,9 +74,9 @@ export function ContactActions({ className, center = false }: { className?: stri
           )}
         >
           {copied ? (
-            <CheckIcon className="size-4 text-green-600 dark:text-green-400" aria-hidden />
+            <CheckIcon className="size-4 shrink-0 text-green-600 dark:text-green-400" aria-hidden />
           ) : (
-            <CopyIcon className="size-4" aria-hidden />
+            <CopyIcon className="size-4 shrink-0" aria-hidden />
           )}
           {copied ? "Copied" : "Copy email"}
         </button>
@@ -77,7 +88,7 @@ export function ContactActions({ className, center = false }: { className?: stri
             "h-11 gap-2 rounded-xl"
           )}
         >
-          <DownloadIcon className="size-4" aria-hidden />
+          <DownloadIcon className="size-4 shrink-0" aria-hidden />
           Save contact
         </a>
       </div>

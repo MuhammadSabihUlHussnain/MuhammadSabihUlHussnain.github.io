@@ -41,6 +41,10 @@ export function Tags({ items }: { items: readonly string[] }) {
   );
 }
 
-export function SectionTitle({ children }: { children: React.ReactNode }) {
-  return <h2 className="text-xl font-bold tracking-tight">{children}</h2>;
+export function SectionTitle({ children, id }: { children: React.ReactNode; id?: string }) {
+  return (
+    <h2 id={id} className="text-xl font-bold tracking-tight">
+      {children}
+    </h2>
+  );
 }

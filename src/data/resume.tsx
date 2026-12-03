@@ -52,38 +52,58 @@ export const DATA = {
 
   work: [
     {
+      id: "iaas",
       company: "Institute for Advanced Analytics and Society (IAAS)",
       org: "The University of Southern Mississippi",
       title: "Student Developer & Researcher",
       dates: "Nov 2026 to Present",
-      description: ["I work on OmicsView, the institute's newest product team."],
+      summary:
+        "I work on OmicsView, the institute's newest product team. OmicsView makes public marine sequencing data searchable by place, time and depth.",
+      more: [
+        "Fixed how the data harvest reads dates and coordinates. The fix is merged.",
+        "Measuring where data packages slow down as they grow, and designing a way to lift the current size limit.",
+        "Learning the institute's data platforms and bringing the same kinds of features to OmicsView.",
+      ],
+      tags: ["SQL", "Python", "Data pipelines"],
     },
     {
+      id: "spen-lab-work",
       company: "SPEN Lab",
       org: "University of Southern Mississippi, part-time",
       title: "Research Assistant",
       dates: "Aug 2025 to Present",
-      description: [
+      summary:
         "I work with Dr. Ahmed Sherif on wearable sensing, IoT prototypes, sonar and EV-charging security. I also maintain the lab website.",
+      see: {
+        before: "My research on EV-charging authentication is under",
+        label: "Research",
+        href: "#research",
+      },
+      more: [
         "I reviewed six papers for the lab's survey on authentication for dynamic wireless EV charging. I work on ship detection in side-scan sonar imagery.",
       ],
     },
     {
+      id: "its-hub",
       company: "Mississippi ITS AI Innovation Hub",
       org: "",
       title: "Intern",
       dates: "Summer 2026",
-      description: ["Our work with Mississippi Public Broadcasting began here."],
+      summary: "Our work with Mississippi Public Broadcasting began here.",
     },
     {
+      id: "robosub",
       company: "Southern Miss RoboSub",
       org: "Underwater vehicle team",
       title: "Team member",
       dates: "2026",
-      description: [
+      summary:
         "I am a member of the Southern Miss RoboSub underwater vehicle team. I built the team website.",
-        "The IEEE SoutheastCon 2027 robot is listed under Projects.",
-      ],
+      see: {
+        before: "The IEEE SoutheastCon 2027 robot is listed under",
+        label: "Projects",
+        href: "#robot",
+      },
       links: [
         {
           label: "Team website",
@@ -128,25 +148,69 @@ export const DATA = {
     },
   ],
 
+  now: [
+    {
+      title: "Founder, Infalytics",
+      line: "An AI analyst for TV and radio stations. Working with Mississippi Public Broadcasting.",
+      href: "#infalytics",
+      logo: {
+        src: "/infalytics-mark.svg",
+        srcDark: "/infalytics-mark-reverse.svg",
+      },
+    },
+    {
+      title: "Student developer, OmicsView at IAAS",
+      line: "Making public marine sequencing data searchable by place, time and depth.",
+      href: "#iaas",
+      logo: { initials: "OV" },
+    },
+    {
+      title: "EV-charging security research, SPEN Lab",
+      line: "Authentication for roads that charge cars while they drive. Paper in preparation.",
+      href: "#research",
+      logo: { initials: "EV" },
+    },
+    {
+      title: "SoutheastCon 2027 robot",
+      line: "In design and build for the April 2027 competition.",
+      href: "#robot",
+      logo: { src: "/logos/secon-robot.svg", bare: true },
+    },
+  ],
+
   featured: {
+    id: "infalytics",
     title: "Infalytics",
     kicker: "Founder · AI analytics for broadcasters",
     href: "https://infalytics.com",
-    description: [
-      "Infalytics is built so that broadcast staff can ask questions about their own audience data in plain English. They get charts, reports and written findings back, with no SQL.",
-      "I am the founder. We are working with Mississippi Public Broadcasting. The work began in summer 2026, during my internship at the Mississippi ITS AI Innovation Hub.",
+    image: {
+      src: "/shots/infalytics.jpg",
+      alt: "Screenshot of the Infalytics website. It shows an example impact report dashboard for a public media station, built with demo data.",
+    },
+    summary:
+      "Broadcast staff ask questions about their own audience data in plain English and get charts, reports and written findings back, with no SQL.",
+    proof: "We are working with Mississippi Public Broadcasting.",
+    more: [
+      "I am the founder. The work began in summer 2026, during my internship at the Mississippi ITS AI Innovation Hub.",
     ],
     links: [{ label: "Visit infalytics.com", href: "https://infalytics.com" }],
   },
 
   projects: [
     {
+      id: "sonar-detector",
       title: "Sonar Object Detector",
       logo: { src: "/logos/sonar-detector.svg", bare: true },
       dates: "Oct 2026 · Solo project",
-      description: [
-        "Finds objects in sonar images, in your browser. Images never leave your device.",
-        "Test mAP50 is 0.80 out of 1.0 at 416 px, averaged over the 22 classes with test images, on 8,566 held-out images. The page shows each class's own accuracy.",
+      image: {
+        src: "/shots/sonar-detector.jpg",
+        alt: "Screenshot of the Sonar Object Detector web app. A sonar image has red boxes around six detected fish, each with a confidence score.",
+      },
+      summary: "Finds objects in sonar images, in your browser.",
+      proof: "Test mAP50 is 0.80 out of 1.0 on 8,566 held-out images.",
+      more: [
+        "Images never leave your device.",
+        "The score is measured at 416 px and averaged over the 22 classes with test images. The page shows each class's own accuracy.",
         "Some classes score lower. Ship, the class I work on, is at 0.33 mAP50. I am working to improve it.",
       ],
       technologies: ["Ultralytics YOLO26s", "ONNX Runtime Web", "JavaScript"],
@@ -156,23 +220,32 @@ export const DATA = {
       ],
     },
     {
+      id: "faxbridge",
       title: "FaxBridge",
       logo: { src: "/logos/faxbridge.svg", bare: true },
       dates: "Nov 2026 · Hackathon project",
-      description: [
-        "An AI fax desk for independent pharmacies, built at the VOXO Hatchathon 2026. It reads each incoming fax, sorts it by type and runs safety checks.",
+      summary:
+        "An AI fax desk for independent pharmacies, built at the VOXO Hatchathon 2026.",
+      proof: "It reads each incoming fax, sorts it by type and runs safety checks.",
+      more: [
         "The pharmacist decides, and an agent then enters the work in the pharmacy system step by step. The demo uses fictional patients and offices.",
       ],
       technologies: ["Python", "Claude API", "OpenEMR"],
       links: [],
     },
     {
+      id: "daybook",
       title: "Daybook",
       logo: { src: "/logos/daybook.svg", bare: true },
       dates: "Oct 2026 · Solo project",
-      description: [
-        "A daily journal you can type or speak into. It charts where your time and money go. There is no server. Notes are saved to your own Dropbox as Markdown. When you press Refresh, note text goes to the AI you choose.",
-      ],
+      image: {
+        src: "/shots/daybook.jpg",
+        alt: "Screenshot of the Daybook web app in demo mode. A stacked bar chart shows hours per week by activity, using sample data.",
+      },
+      summary:
+        "A daily journal you can type or speak into, with charts of where your time and money go.",
+      proof: "There is no server. Notes are saved to your own Dropbox as Markdown.",
+      more: ["When you press Refresh, note text goes to the AI you choose."],
       technologies: ["TypeScript", "React", "Vite", "AI API", "Dropbox"],
       links: [
         { label: "Demo", href: `${SITE}/joplin-trends/?demo` },
@@ -180,21 +253,30 @@ export const DATA = {
       ],
     },
     {
+      id: "mazevo",
       title: "Setup Planner for Mazévo",
       logo: { src: "/logos/mazevo.png", bare: true },
       dates: "Oct 2026 · Solo project",
-      description: [
-        "An unofficial browser extension for event crews. It lists what each room must change before the next booking. It is read only, and nothing leaves the browser.",
-      ],
+      summary:
+        "An unofficial browser extension for event crews, listing what each room must change before the next booking.",
+      proof: "It is read only, and nothing leaves the browser.",
       technologies: ["JavaScript", "Chrome and Safari extension", "MIT license"],
       links: [{ label: "Code", href: `${GITHUB}/mazevo-setup-planner` }],
     },
     {
+      id: "field-survey-drone",
       title: "Field Survey Drone",
       logo: { src: "/logos/field-survey-drone.svg", bare: true },
       dates: "Fall 2026 · Group project",
-      description: [
-        "A drone flies a route over a corn field and flags plants that look diseased. The farmer approves or rejects each zone on a map. The drone and the field are simulated. 16 automated tests run on every push.",
+      image: {
+        src: "/shots/field-survey-drone.jpg",
+        alt: "Screenshot of the Field Survey Drone planner. A grid map of a simulated corn field shows a numbered flight route and patches of diseased plants.",
+      },
+      summary:
+        "A simulated drone flies a route over a corn field and flags plants that look diseased.",
+      proof: "16 automated tests run on every push.",
+      more: [
+        "The farmer approves or rejects each zone on a map. The field is simulated too.",
         "Made for CSC 424 by five students.",
       ],
       technologies: ["JavaScript", "Three.js", "Node tests", "GitHub Actions"],
@@ -204,23 +286,28 @@ export const DATA = {
       ],
     },
     {
+      id: "robot",
       title: "SoutheastCon 2027 robot",
       logo: { src: "/logos/secon-robot.svg", bare: true },
       dates: "2026 to 2027 · In design and build",
-      description: [
-        "A robot for the IEEE SoutheastCon 2027 \u201cStock Car Race\u201d hardware competition, to be held on April 17, 2027. It is still in design and build.",
+      summary:
+        "A robot for the IEEE SoutheastCon 2027 \u201cStock Car Race\u201d hardware competition, to be held on April 17, 2027.",
+      proof:
         "So far the work covers the CAD, electrical design, Teensy firmware, Raspberry Pi software and a match simulator.",
-      ],
       technologies: ["CadQuery", "Teensy 4.1", "Raspberry Pi", "Python"],
       links: [],
     },
     {
+      id: "spen-lab-site",
       title: "SPEN Lab website",
       logo: { src: "/logos/spen-lab.png" },
       dates: "Feb 2026",
-      description: [
+      image: {
+        src: "/shots/spen-lab.jpg",
+        alt: "Screenshot of the SPEN Lab website home page, with a campus gate photo and the title Welcome to SPEN Lab.",
+      },
+      summary:
         "The public site for the Security and Privacy of Emerging Networks lab at Southern Miss. I maintain it.",
-      ],
       technologies: ["HTML", "CSS", "JavaScript", "GitHub Pages"],
       links: [
         { label: "spenlab.com", href: "https://spenlab.com" },
@@ -231,14 +318,28 @@ export const DATA = {
 
   research: [
     {
+      id: "dwc",
+      title:
+        "Ticket-Based Indexed Mutual Authentication for Dynamic Wireless EV Charging",
+      line: "M. S. Ul Hussnain, H. Ahmed, and M. Manzoor. In preparation.",
+      summary:
+        "Dynamic wireless charging puts charging pads in the road, so an electric vehicle charges while it drives. The car and each pad must prove who they are to each other in a few milliseconds, many times a minute.",
+      more: [
+        "I do this work in Dr. Ahmed Sherif's Security and Privacy of Emerging Networks (SPEN) Lab. My part is the code, the benchmarks and the hardware tests. I implemented the protocol in Python, wrote its test suite, and run it on a Raspberry Pi to measure how it performs on real hardware.",
+      ],
+      tags: ["Python", "Cryptography", "Raspberry Pi", "Benchmarking"],
+    },
+    {
+      id: "heal-sole",
       title: "Heal Sole",
-      dates: "2026",
-      description: [
+      line: "2026",
+      summary:
         "A smart insole for physiological monitoring and ankle rehabilitation. I did most of the electronics integration and fabrication.",
+      more: [
         "One ESP32 reads heart rate, SpO2 and temperature and drives two DC motors. I took the hardware from a plywood prototype to a 3D-printed enclosure.",
       ],
       citation:
-        "Z. Chaudhary, Z. Chaudhary, M. Sabih, P. Bajgai, A. Sherif, and T. Patton. “Heal Sole: A Smart Insole Platform for Physiological Monitoring and Active Ankle Rehabilitation.” IEEE Midwest Symposium on Circuits and Systems (MWSCAS), 2026. Accepted.",
+        "Z. Chaudhary, Z. Chaudhary, M. Sabih, P. Bajgai, A. Sherif, and T. Patton. \u201cHeal Sole: A Smart Insole Platform for Physiological Monitoring and Active Ankle Rehabilitation.\u201d IEEE Midwest Symposium on Circuits and Systems (MWSCAS), 2026. Accepted.",
     },
   ],
 } as const;

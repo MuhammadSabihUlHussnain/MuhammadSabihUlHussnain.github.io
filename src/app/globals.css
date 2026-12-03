@@ -135,3 +135,15 @@
     }
   }
 }
+
+/* Hero dot grid: low contrast, faded out with a mask, static (no motion). */
+.hero-dots {
+  --dot: color-mix(in oklab, var(--foreground) 20%, transparent);
+  background-image: radial-gradient(circle at center, var(--dot) 1.1px, transparent 1.6px);
+  background-size: 20px 20px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 85% at 50% 30%, #000 20%, transparent 100%);
+  mask-image: radial-gradient(ellipse 70% 85% at 50% 30%, #000 20%, transparent 100%);
+}
+.dark .hero-dots {
+  --dot: color-mix(in oklab, var(--foreground) 16%, transparent);
+}
