@@ -1,0 +1,399 @@
+{
+ "approvedBy": "J. Rivera, PharmD",
+ "faxes": {
+  "fx-0047": {
+   "button": "Record it and tell the patient",
+   "steps": [
+    {
+     "kind": "add_note",
+     "screen": "Patient notes",
+     "fields": [
+      {
+       "key": "patient_name",
+       "label": "Patient name",
+       "value": "Lena Brooks",
+       "pre": true
+      },
+      {
+       "key": "dob",
+       "label": "Birth date",
+       "value": "02/09/1971",
+       "pre": true
+      },
+      {
+       "key": "note",
+       "label": "Note",
+       "value": "Prior auth approved by Live Oak Health Plan, PA-88231, valid 11/06/2026 to 11/05/2027, limit 1 pen (3 mL) per 28 days. Recorded in FaxBridge by J. Rivera, PharmD. FB-fx-0047-1"
+      }
+     ],
+     "plan": "Add the prior auth result (PA-88231) to Lena's chart as a note",
+     "doing": "Adding the note to Lena Brooks's chart",
+     "done": "Added the note to Lena Brooks's chart"
+    },
+    {
+     "kind": "attach_document",
+     "screen": "Documents",
+     "fields": [
+      {
+       "key": "patient_name",
+       "label": "Patient name",
+       "value": "Lena Brooks",
+       "pre": true
+      },
+      {
+       "key": "dob",
+       "label": "Birth date",
+       "value": "02/09/1971",
+       "pre": true
+      },
+      {
+       "key": "document",
+       "label": "Document",
+       "value": "Prior auth letter fax 11/06/2026"
+      },
+      {
+       "key": "copies",
+       "label": "Copies filed",
+       "value": "1"
+      }
+     ],
+     "plan": "File this fax to Lena's chart",
+     "doing": "Filing this fax to Lena Brooks's chart",
+     "done": "Filed this fax to Lena Brooks's chart"
+    }
+   ]
+  },
+  "fx-0041": {
+   "button": "Enter new prescription",
+   "steps": [
+    {
+     "kind": "create_patient",
+     "screen": "Add patient",
+     "fields": [
+      {
+       "key": "first",
+       "label": "First name",
+       "value": "Ava"
+      },
+      {
+       "key": "last",
+       "label": "Last name",
+       "value": "Turner"
+      },
+      {
+       "key": "dob",
+       "label": "Birth date",
+       "value": "07/22/2019"
+      },
+      {
+       "key": "address",
+       "label": "Address",
+       "value": "18 Bayou Bend Ln, Hattiesburg, MS 39402"
+      },
+      {
+       "key": "phone",
+       "label": "Phone",
+       "value": "601-555-0231"
+      },
+      {
+       "key": "token",
+       "label": "FB- code in the notes",
+       "value": "FB-fx-0041-1"
+      }
+     ],
+     "plan": "Add Ava Turner as a new patient",
+     "doing": "Adding Ava Turner as a new patient",
+     "done": "Added Ava Turner as a new patient"
+    },
+    {
+     "kind": "add_rx",
+     "screen": "Add prescription",
+     "fields": [
+      {
+       "key": "patient_name",
+       "label": "Patient name",
+       "value": "Ava Turner",
+       "pre": true
+      },
+      {
+       "key": "dob",
+       "label": "Birth date",
+       "value": "07/22/2019",
+       "pre": true
+      },
+      {
+       "key": "drug",
+       "label": "Drug",
+       "value": "Amoxicillin 400 mg/5 mL suspension"
+      },
+      {
+       "key": "quantity",
+       "label": "Quantity",
+       "value": "100"
+      },
+      {
+       "key": "refills",
+       "label": "Refills",
+       "value": "0"
+      },
+      {
+       "key": "directions",
+       "label": "Directions",
+       "value": "5 mL twice a day for 10 days"
+      },
+      {
+       "key": "prescriber",
+       "label": "Prescriber",
+       "value": "Maya Okafor"
+      },
+      {
+       "key": "note",
+       "label": "Note",
+       "value": "New prescription from Dr. Maya Okafor by fax on 11/06/2026. Approved in FaxBridge by J. Rivera, PharmD. FB-fx-0041-2"
+      }
+     ],
+     "plan": "Add the prescription to Ava's profile",
+     "doing": "Adding Amoxicillin 400 mg/5 mL suspension for Ava Turner",
+     "done": "Added Amoxicillin 400 mg/5 mL suspension for Ava Turner"
+    },
+    {
+     "kind": "attach_document",
+     "screen": "Documents",
+     "fields": [
+      {
+       "key": "patient_name",
+       "label": "Patient name",
+       "value": "Ava Turner",
+       "pre": true
+      },
+      {
+       "key": "dob",
+       "label": "Birth date",
+       "value": "07/22/2019",
+       "pre": true
+      },
+      {
+       "key": "document",
+       "label": "Document",
+       "value": "New prescription fax 11/06/2026"
+      },
+      {
+       "key": "copies",
+       "label": "Copies filed",
+       "value": "1"
+      }
+     ],
+     "plan": "File this fax to Ava's chart",
+     "doing": "Filing this fax to Ava Turner's chart",
+     "done": "Filed this fax to Ava Turner's chart"
+    }
+   ]
+  },
+  "fx-0045": {
+   "button": "Accept and enter",
+   "steps": [
+    {
+     "kind": "create_patient",
+     "screen": "Add patient",
+     "fields": [
+      {
+       "key": "first",
+       "label": "First name",
+       "value": "Maria"
+      },
+      {
+       "key": "last",
+       "label": "Last name",
+       "value": "Ortiz"
+      },
+      {
+       "key": "dob",
+       "label": "Birth date",
+       "value": "07/22/1979"
+      },
+      {
+       "key": "address",
+       "label": "Address",
+       "value": "18 Cedar Ln, Laurel, MS 39440"
+      },
+      {
+       "key": "phone",
+       "label": "Phone",
+       "value": "601-555-0177"
+      },
+      {
+       "key": "token",
+       "label": "FB- code in the notes",
+       "value": "FB-fx-0045-1"
+      }
+     ],
+     "plan": "Add Maria Ortiz as a new patient",
+     "doing": "Adding Maria Ortiz as a new patient",
+     "done": "Added Maria Ortiz as a new patient"
+    },
+    {
+     "kind": "add_rx",
+     "screen": "Add prescription",
+     "fields": [
+      {
+       "key": "patient_name",
+       "label": "Patient name",
+       "value": "Maria Ortiz",
+       "pre": true
+      },
+      {
+       "key": "dob",
+       "label": "Birth date",
+       "value": "07/22/1979",
+       "pre": true
+      },
+      {
+       "key": "drug",
+       "label": "Drug",
+       "value": "Sertraline 50 mg tablet"
+      },
+      {
+       "key": "quantity",
+       "label": "Quantity",
+       "value": "30"
+      },
+      {
+       "key": "refills",
+       "label": "Refills",
+       "value": "3"
+      },
+      {
+       "key": "directions",
+       "label": "Directions",
+       "value": "Take 1 tablet by mouth daily"
+      },
+      {
+       "key": "prescriber",
+       "label": "Prescriber",
+       "value": "Alan Meyers"
+      },
+      {
+       "key": "note",
+       "label": "Note",
+       "value": "Transferred in from Pine Belt Pharmacy (K. Nguyen, RPh) on 11/06/2026. Original Rx 7781203, written 06/12/2026, last filled 10/20/2026, 3 refills left. Approved in FaxBridge by J. Rivera, PharmD. FB-fx-0045-2"
+      }
+     ],
+     "plan": "Add the transferred prescription to Maria's profile",
+     "doing": "Adding Sertraline 50 mg tablet for Maria Ortiz",
+     "done": "Added Sertraline 50 mg tablet for Maria Ortiz"
+    },
+    {
+     "kind": "attach_document",
+     "screen": "Documents",
+     "fields": [
+      {
+       "key": "patient_name",
+       "label": "Patient name",
+       "value": "Maria Ortiz",
+       "pre": true
+      },
+      {
+       "key": "dob",
+       "label": "Birth date",
+       "value": "07/22/1979",
+       "pre": true
+      },
+      {
+       "key": "document",
+       "label": "Document",
+       "value": "Transfer fax 11/06/2026"
+      },
+      {
+       "key": "copies",
+       "label": "Copies filed",
+       "value": "1"
+      }
+     ],
+     "plan": "File this fax to Maria's chart",
+     "doing": "Filing this fax to Maria Ortiz's chart",
+     "done": "Filed this fax to Maria Ortiz's chart"
+    }
+   ]
+  },
+  "fx-0043": {
+   "button": "Apply the answer",
+   "steps": [
+    {
+     "kind": "update_rx",
+     "screen": "Change prescription (Rx 600123)",
+     "fields": [
+      {
+       "key": "patient_name",
+       "label": "Patient name",
+       "value": "Dana Whitfield",
+       "pre": true
+      },
+      {
+       "key": "dob",
+       "label": "Birth date",
+       "value": "08/30/1958",
+       "pre": true
+      },
+      {
+       "key": "drug",
+       "label": "Drug",
+       "value": "Metformin 1000 mg tablet",
+       "pre": true
+      },
+      {
+       "key": "directions",
+       "label": "Directions",
+       "value": "1 tablet twice a day",
+       "from": "1 tablet 3 times a day"
+      },
+      {
+       "key": "quantity",
+       "label": "Quantity",
+       "value": "90",
+       "pre": true
+      },
+      {
+       "key": "note",
+       "label": "Note",
+       "value": "Clarified with Dr. Rowe by fax on 11/06/2026: directions changed to 1 tablet twice a day. Approved in FaxBridge by J. Rivera, PharmD. FB-fx-0043-1"
+      }
+     ],
+     "plan": "Change the directions on Rx 600123, with the clarification note",
+     "doing": "Changing Rx 600123",
+     "done": "Changed Rx 600123"
+    },
+    {
+     "kind": "attach_document",
+     "screen": "Documents",
+     "fields": [
+      {
+       "key": "patient_name",
+       "label": "Patient name",
+       "value": "Dana Whitfield",
+       "pre": true
+      },
+      {
+       "key": "dob",
+       "label": "Birth date",
+       "value": "08/30/1958",
+       "pre": true
+      },
+      {
+       "key": "document",
+       "label": "Document",
+       "value": "Reply to a question fax 11/06/2026"
+      },
+      {
+       "key": "copies",
+       "label": "Copies filed",
+       "value": "1"
+      }
+     ],
+     "plan": "File this fax to Dana's chart",
+     "doing": "Filing this fax to Dana Whitfield's chart",
+     "done": "Filed this fax to Dana Whitfield's chart"
+    }
+   ]
+  }
+ }
+}

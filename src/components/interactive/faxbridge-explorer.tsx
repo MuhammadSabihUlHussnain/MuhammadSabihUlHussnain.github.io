@@ -1,7 +1,8 @@
 "use client";
 
-import { CheckCircle2Icon, CircleAlertIcon, OctagonXIcon, SearchCheckIcon } from "lucide-react";
+import { CheckCircle2Icon, CircleAlertIcon, HandIcon, OctagonXIcon, PlayIcon, SearchCheckIcon } from "lucide-react";
 import { useEffect, useState } from "react";
+import { FaxbridgeEntry, type EntryPlan } from "@/components/interactive/faxbridge-entry";
 import { cn } from "@/lib/utils";
 
 type Field = { key: string; label: string; value: string; box: [number, number, number, number] };
@@ -18,6 +19,7 @@ type Fax = {
   drug: string | null;
   img: string;
 };
+type EntryData = { faxes: Record<string, EntryPlan> };
 type Data = { eval: { right: number; total: number; confidentlyWrong: number }; faxes: Fax[] };
 
 const IMG_W = 850;
@@ -88,6 +90,9 @@ export function FaxbridgeExplorer() {
   const [failed, setFailed] = useState(false);
   const [idx, setIdx] = useState(0);
   const [sel, setSel] = useState<string | null>(null);
+  const [entryData, setEntryData] = useState<EntryData | null>(null);
+  const [ticked, setTicked] = useState<string[]>([]);
+  const [entering, setEntering] = useState(false);
 
   useEffect(() => {
     let live = true;
@@ -95,6 +100,10 @@ export function FaxbridgeExplorer() {
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error("bad response"))))
       .then((d: Data) => live && setData(d))
       .catch(() => live && setFailed(true));
+    fetch("/play/faxbridge/entry.json")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: EntryData | null) => live && setEntryData(d))
+      .catch(() => undefined);
     return () => {
       live = false;
     };
@@ -111,11 +120,15 @@ export function FaxbridgeExplorer() {
   const outcome = outcomeOf(fax);
   const picked = fax.fields.find((f) => f.key === sel) ?? null;
   const { right, total, confidentlyWrong } = data.eval;
+  const plan = entryData?.faxes[fax.id] ?? null;
+  const canEnter = (fax.state === "ready" || fax.state === "check") && plan !== null;
+  const allTicked = canEnter && fax.fields.every((f) => ticked.includes(f.key));
 
   return (
     <div className="mx-auto flex max-w-5xl flex-col gap-4 p-4 pb-10 sm:p-6">
       <p className="text-sm text-muted-foreground">
-        Demo faxes with fictional patients. Highlights show the fields FaxBridge reads and checks.
+        Demo faxes with fictional patients. Highlights show the fields FaxBridge reads and checks. Pick a Ready or Check
+        fax, tick each field as the pharmacist, then watch the entry agent type it in.
       </p>
 
       <nav aria-label="Choose a demo fax">
@@ -128,6 +141,8 @@ export function FaxbridgeExplorer() {
                 onClick={() => {
                   setIdx(i);
                   setSel(null);
+                  setTicked([]);
+                  setEntering(false);
                 }}
                 className={cn(
                   "flex min-h-11 cursor-pointer flex-col items-start justify-center rounded-xl border px-3 py-1.5 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
@@ -144,6 +159,9 @@ export function FaxbridgeExplorer() {
         </ul>
       </nav>
 
+      {entering && plan ? (
+        <FaxbridgeEntry key={fax.id} patient={fax.patient} plan={plan} onBack={() => setEntering(false)} />
+      ) : (
       <div className="grid gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-start">
         <div
           className="relative w-full overflow-hidden rounded-lg border bg-white shadow-sm"
@@ -230,7 +248,21 @@ export function FaxbridgeExplorer() {
               {fax.fields.map((f) => {
                 const on = f.key === sel;
                 return (
-                  <li key={f.key}>
+                  <li key={f.key} className={canEnter ? "flex items-stretch gap-1.5" : undefined}>
+                    {canEnter ? (
+                      <label className="flex min-h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center rounded-xl border bg-card hover:bg-muted has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand">
+                        <input
+                          type="checkbox"
+                          className="size-5 cursor-pointer accent-brand"
+                          checked={ticked.includes(f.key)}
+                          aria-label={`Confirm ${f.label}: ${f.value || "blank"}`}
+                          onChange={(e) => {
+                            setTicked((t) => (e.target.checked ? [...t, f.key] : t.filter((k) => k !== f.key)));
+                            if (e.target.checked) setSel(f.key);
+                          }}
+                        />
+                      </label>
+                    ) : null}
                     <button
                       type="button"
                       aria-pressed={on}
@@ -252,8 +284,68 @@ export function FaxbridgeExplorer() {
               })}
             </ul>
           </section>
+
+          <section aria-labelledby="fx-approve" className="flex flex-col gap-2 rounded-xl border bg-card p-4">
+            <h3 id="fx-approve" className="text-base font-semibold">
+              {canEnter ? "Pharmacist approval" : "Entry"}
+            </h3>
+            {canEnter && plan ? (
+              <>
+                <p className="text-sm text-muted-foreground">
+                  The pharmacist ticks every field. Nothing can be approved until every box is ticked.
+                </p>
+                <p className="text-sm font-medium">
+                  {ticked.length} of {fax.fields.length} fields ticked
+                </p>
+                <button
+                  type="button"
+                  aria-disabled={!allTicked}
+                  aria-describedby="fx-approve-why"
+                  onClick={() => allTicked && setEntering(true)}
+                  className={cn(
+                    "inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border px-4 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
+                    allTicked
+                      ? "cursor-pointer border-brand bg-brand text-brand-foreground"
+                      : "cursor-not-allowed bg-muted text-muted-foreground",
+                  )}
+                >
+                  <PlayIcon className="size-4" aria-hidden />
+                  {plan.button}
+                </button>
+                <p id="fx-approve-why" className="text-sm text-muted-foreground">
+                  {allTicked
+                    ? "Every field is ticked. Approving hands the values to the entry agent."
+                    : "Tick every field above to turn this button on."}
+                </p>
+                <div className="mt-1 border-t pt-2">
+                  <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                    What the entry agent will do
+                  </p>
+                  <ol className="mt-1 flex list-decimal flex-col gap-1 pl-5 text-sm">
+                    {plan.steps.map((s) => (
+                      <li key={s.plan}>{s.plan}</li>
+                    ))}
+                  </ol>
+                </div>
+              </>
+            ) : fax.state === "stop" ? (
+              <div className="flex flex-col gap-1 text-sm">
+                <p className="flex items-center gap-2 font-semibold">
+                  <HandIcon className="size-4 shrink-0" aria-hidden />
+                  Handled by hand
+                </p>
+                <p>There is no Approve button for this fax. Nothing is entered in the pharmacy system.</p>
+                <p className="text-muted-foreground">{fax.stateWhy[0]}</p>
+              </div>
+            ) : (
+              <p className="text-sm">
+                Nothing is entered from this fax. It goes to a person to review first, so there is no entry to watch.
+              </p>
+            )}
+          </section>
         </div>
       </div>
+      )}
 
       <p className="border-l-2 border-brand pl-3 text-sm">
         In FaxBridge&apos;s own evaluation report, {right} of {total} checks were right and{" "}
