@@ -41,10 +41,35 @@ export function Tags({ items }: { items: readonly string[] }) {
   );
 }
 
-export function SectionTitle({ children, id }: { children: React.ReactNode; id?: string }) {
+export function SectionTitle({
+  children,
+  id,
+  anchor,
+}: {
+  children: React.ReactNode;
+  id?: string;
+  /** Section id this heading links to. */
+  anchor?: string;
+}) {
   return (
     <h2 id={id} className="text-xl font-bold tracking-tight">
-      {children}
+      {anchor ? (
+        <a
+          href={`#${anchor}`}
+          className="group/anchor -ml-2 inline-flex min-h-11 items-center gap-2 rounded-lg px-2 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand"
+        >
+          {children}
+          <span
+            aria-hidden
+            className="text-brand/50 transition-opacity [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover/anchor:opacity-100 [@media(hover:hover)]:group-focus-visible/anchor:opacity-100"
+          >
+            #
+          </span>
+          <span className="sr-only">(link to this section)</span>
+        </a>
+      ) : (
+        children
+      )}
     </h2>
   );
 }

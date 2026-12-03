@@ -147,3 +147,12 @@
 .dark .hero-dots {
   --dot: color-mix(in oklab, var(--foreground) 16%, transparent);
 }
+
+/* Pointer glow: bigger, brighter dots inside a soft circle that follows the finger. */
+.hero-dots-glow {
+  background-image: radial-gradient(circle at center, var(--brand) 1.9px, transparent 2.4px);
+  background-size: 20px 20px;
+  -webkit-mask-image: radial-gradient(circle 90px at var(--mx, 50%) var(--my, 50%), #000 0%, transparent 100%);
+  mask-image: radial-gradient(circle 90px at var(--mx, 50%) var(--my, 50%), #000 0%, transparent 100%);
+  transition: opacity 0.3s;
+}

@@ -1,7 +1,12 @@
+"use client";
+
 import { Disclosure } from "@/components/section/disclosure";
 import { LinkRow, Tags } from "@/components/section/links";
 import { DATA } from "@/data/resume";
+import { motion, useScroll, useSpring } from "motion/react";
 import { ArrowRightIcon } from "lucide-react";
+import { useRef } from "react";
+import { useReducedMotionSafe } from "@/lib/use-reduced-motion";
 
 type Work = {
   id?: string;
@@ -18,13 +23,35 @@ type Work = {
 
 export default function WorkSection() {
   const work = DATA.work as readonly Work[];
+  const reduce = useReducedMotionSafe();
+  const ol = useRef<HTMLOListElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ol,
+    offset: ["start 75%", "end 55%"],
+  });
+  const fill = useSpring(scrollYProgress, { stiffness: 200, damping: 32, restDelta: 0.001 });
   return (
-    <ol className="relative flex flex-col gap-8 border-l pl-6">
+    <ol ref={ol} className="relative flex flex-col gap-8 pl-6">
+      {/* Track, and the line that fills as you scroll. */}
+      <span aria-hidden className="absolute bottom-0 left-0 top-0 w-px bg-border" />
+      <motion.span
+        aria-hidden
+        style={{ scaleY: reduce ? 1 : fill }}
+        className="absolute bottom-0 left-0 top-0 w-0.5 origin-top bg-brand"
+      />
       {work.map((w) => (
-        <li key={w.company + w.title} id={w.id} className="relative scroll-mt-6">
+        <motion.li
+          key={w.company + w.title}
+          id={w.id}
+          initial={reduce ? false : { opacity: 0, x: 14 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, margin: "0px 0px -60px 0px" }}
+          transition={{ duration: 0.45, ease: "easeOut" }}
+          className="relative scroll-mt-6"
+        >
           <span
             aria-hidden
-            className="absolute -left-[31px] top-1.5 size-2.5 rounded-full border-2 border-brand bg-background"
+            className="absolute -left-[29px] top-1.5 size-3 rounded-full border-2 border-brand bg-background"
           />
           <p className="font-mono text-xs text-muted-foreground">{w.dates}</p>
           <h3 className="mt-0.5 font-semibold leading-snug">{w.title}</h3>
@@ -67,7 +94,7 @@ export default function WorkSection() {
             </Disclosure>
           ) : null}
           {w.links ? <LinkRow links={w.links} className="mt-2" /> : null}
-        </li>
+        </motion.li>
       ))}
     </ol>
   );

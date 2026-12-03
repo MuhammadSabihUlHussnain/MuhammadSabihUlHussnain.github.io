@@ -10,7 +10,9 @@ export function ContactActions({ className, center = false }: { className?: stri
   const [copied, setCopied] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  async function copyEmail() {
+  async function copyEmail(e: React.MouseEvent<HTMLButtonElement>) {
+    const r = e.currentTarget.getBoundingClientRect();
+    const origin = { x: r.left + r.width / 2, y: r.top };
     const email = DATA.contact.email;
     let ok = false;
     try {
@@ -32,6 +34,7 @@ export function ContactActions({ className, center = false }: { className?: stri
       document.body.removeChild(ta);
     }
     if (ok) {
+      import("@/lib/confetti").then((m) => m.confettiBurst(origin)).catch(() => {});
       setCopied(true);
       if (timer.current) clearTimeout(timer.current);
       timer.current = setTimeout(() => setCopied(false), 2200);

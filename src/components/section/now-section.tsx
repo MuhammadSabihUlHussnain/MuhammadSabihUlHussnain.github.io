@@ -7,7 +7,7 @@ import { ChevronRightIcon } from "lucide-react";
 export default function NowSection() {
   return (
     <section id="now" aria-labelledby="now-title" className="flex flex-col gap-3">
-      <SectionTitle id="now-title">Right now</SectionTitle>
+      <SectionTitle id="now-title" anchor="now">Right now</SectionTitle>
       <BlurFade delay={0.16}>
         <ul className="overflow-hidden rounded-2xl border bg-card shadow-sm">
           {DATA.now.map((n) => (

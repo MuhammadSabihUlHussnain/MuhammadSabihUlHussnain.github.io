@@ -1,4 +1,5 @@
 import Navbar from "@/components/navbar";
+import { ScrollProgress } from "@/components/interactive/scroll-progress";
 import { Providers } from "@/components/providers";
 import { DATA } from "@/data/resume";
 import { cn } from "@/lib/utils";
@@ -93,6 +94,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <Providers>
+          <ScrollProgress />
           <div className="relative z-10 mx-auto max-w-2xl px-5 md:max-w-3xl pb-32 pt-8 sm:px-6 sm:pb-36 sm:pt-20">
             {children}
           </div>

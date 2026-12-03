@@ -8,18 +8,23 @@ import NowSection from "@/components/section/now-section";
 import ProjectsSection from "@/components/section/projects-section";
 import ResearchSection from "@/components/section/research-section";
 import WorkSection from "@/components/section/work-section";
+import { BuildsLine, HeroDots, HeroStats } from "@/components/interactive/hero-extras";
 import { DATA } from "@/data/resume";
 
 const D = 0.04;
+
+// Only numbers that already appear on this page.
+const stats = [
+  { value: DATA.projects.length + 1, label: "projects shown" },
+  { value: 8566, label: "sonar test images" },
+  { value: DATA.research.filter((r) => "citation" in r).length, label: "accepted paper" },
+];
 
 export default function Page() {
   return (
     <main className="relative flex min-h-dvh flex-col gap-14">
       <section id="hero" className="relative isolate flex flex-col gap-5">
-        <div
-          aria-hidden
-          className="hero-dots pointer-events-none absolute -top-24 bottom-[-2rem] left-1/2 -z-10 w-screen -translate-x-1/2"
-        />
+        <HeroDots />
         <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-7">
           <BlurFade delay={D}>
             <HeroAvatar name={DATA.name} initials={DATA.initials} />
@@ -33,6 +38,7 @@ export default function Page() {
               className="text-balance text-lg text-muted-foreground sm:text-xl"
               text={DATA.tagline}
             />
+            <BuildsLine items={DATA.heroBuilds} />
           </div>
         </div>
         <BlurFade delay={D * 3}>
@@ -47,12 +53,15 @@ export default function Page() {
         <BlurFade delay={D * 4}>
           <ContactActions />
         </BlurFade>
+        <BlurFade delay={D * 5}>
+          <HeroStats stats={stats} />
+        </BlurFade>
       </section>
 
       <NowSection />
 
       <section id="about" className="flex flex-col gap-3">
-        <SectionTitle>About</SectionTitle>
+        <SectionTitle anchor="about">About</SectionTitle>
         <div className="flex flex-col gap-3 leading-relaxed text-muted-foreground">
           {DATA.summary.map((p) => (
             <p key={p}>{p}</p>
@@ -65,14 +74,14 @@ export default function Page() {
       </section>
 
       <section id="work" className="flex flex-col gap-6">
-        <SectionTitle>Work experience</SectionTitle>
+        <SectionTitle anchor="work">Work experience</SectionTitle>
         <WorkSection />
       </section>
 
       <ResearchSection />
 
       <section id="education" className="flex flex-col gap-4">
-        <SectionTitle>Education</SectionTitle>
+        <SectionTitle anchor="education">Education</SectionTitle>
         {DATA.education.map((e) => (
           <div key={e.school} className="flex flex-col gap-0.5">
             <h3 className="font-semibold">{e.school}</h3>
@@ -83,7 +92,7 @@ export default function Page() {
       </section>
 
       <section id="skills" className="flex flex-col gap-4">
-        <SectionTitle>Skills</SectionTitle>
+        <SectionTitle anchor="skills">Skills</SectionTitle>
         <dl className="flex flex-col gap-4">
           {DATA.skills.map((s) => (
             <div key={s.label} className="flex flex-col gap-2">

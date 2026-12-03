@@ -1,9 +1,15 @@
+"use client";
+
 import BlurFade from "@/components/magicui/blur-fade";
 import { Disclosure } from "@/components/section/disclosure";
 import { LinkRow, SectionTitle, Tags } from "@/components/section/links";
 import { LogoTile, type Logo } from "@/components/section/logo-tile";
 import { DATA } from "@/data/resume";
+import { DemoSheet } from "@/components/interactive/demo-sheet";
+import { LazyInfalyticsDemo } from "@/components/interactive/lazy";
 import { cn } from "@/lib/utils";
+import { AnimatePresence, motion } from "motion/react";
+import { useState } from "react";
 
 type Project = {
   id?: string;
@@ -11,6 +17,8 @@ type Project = {
   logo?: Logo;
   dates?: string;
   kicker?: string;
+  categories?: readonly string[];
+  tryIt?: { href: string; title: string; download?: string };
   image?: { src: string; alt: string };
   summary: string;
   proof?: string;
@@ -100,6 +108,8 @@ function ProjectCard({
           </p>
         ) : null}
 
+        {p.id === "infalytics" ? <LazyInfalyticsDemo /> : null}
+
         {p.technologies ? <Tags items={p.technologies} /> : null}
 
         {p.more?.length ? (
@@ -110,37 +120,95 @@ function ProjectCard({
           </Disclosure>
         ) : null}
 
-        {p.links.length ? <LinkRow links={p.links} className="mt-auto pt-1" /> : null}
+        {p.links.length || p.tryIt ? (
+          <div className="mt-auto flex flex-wrap gap-2 pt-1">
+            {p.tryIt ? (
+              <DemoSheet
+                href={p.tryIt.href}
+                title={p.tryIt.title}
+                download={p.tryIt.download}
+                projectTitle={p.title}
+              />
+            ) : null}
+            <LinkRow links={p.links} className="contents" />
+          </div>
+        ) : null}
       </div>
     </article>
   );
 }
 
 export default function ProjectsSection() {
-  const f = DATA.featured;
-  const projects = DATA.projects as readonly (Project & { logo: Logo })[];
+  const [filter, setFilter] = useState("all");
+  const f = DATA.featured as unknown as Project;
+  const projects = DATA.projects as unknown as readonly (Project & { logo: Logo })[];
+  // Infalytics always comes first in any filter that includes it.
+  const all = [{ ...f, logo: { src: "/infalytics-mark.svg", srcDark: "/infalytics-mark-reverse.svg" } as Logo }, ...projects];
+  const shown = all.filter((p) => filter === "all" || p.categories?.includes(filter));
+  const label = DATA.filters.find((x) => x.id === filter)?.label ?? "All";
   return (
-    <div className="flex flex-col gap-5">
-      <SectionTitle>Projects</SectionTitle>
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5">
-        <BlurFade inView className="md:col-span-2">
-          <ProjectCard
-            p={f}
-            logo={{ src: "/infalytics-mark.svg", srcDark: "/infalytics-mark-reverse.svg" }}
-            featured
-            wide
-            eager
-          />
-        </BlurFade>
-        {projects.map((p, i) => {
-          const last = i === projects.length - 1 && projects.length % 2 === 1;
+    <div className="flex flex-col gap-4">
+      <SectionTitle anchor="projects">Projects</SectionTitle>
+      <div
+        role="group"
+        aria-label="Filter projects"
+        className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:-mx-6 sm:px-6 md:mx-0 md:flex-wrap md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden"
+      >
+        {DATA.filters.map((c) => {
+          const on = filter === c.id;
           return (
-            <BlurFade key={p.title} inView className={cn("h-full", last && "md:col-span-2")}>
-              <ProjectCard p={p} logo={p.logo} wide={last} />
-            </BlurFade>
+            <button
+              key={c.id}
+              type="button"
+              aria-pressed={on}
+              onClick={() => setFilter(c.id)}
+              className={cn(
+                "h-11 shrink-0 cursor-pointer rounded-full border px-4 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
+                on
+                  ? "border-brand bg-brand text-brand-foreground"
+                  : "bg-card hover:bg-muted"
+              )}
+            >
+              {c.label}
+            </button>
           );
         })}
       </div>
+      <p role="status" aria-live="polite" className="sr-only">
+        Showing {shown.length} {shown.length === 1 ? "project" : "projects"}: {label}
+      </p>
+      <motion.div layout className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5">
+        <AnimatePresence mode="popLayout" initial={false}>
+          {shown.map((p, i) => {
+            const isFeatured = p.id === "infalytics";
+            const rest = shown.length - (shown[0]?.id === "infalytics" ? 1 : 0);
+            const last =
+              !isFeatured && i === shown.length - 1 && rest % 2 === 1 && rest > 0;
+            const alone = shown.length === 1;
+            return (
+              <motion.div
+                key={p.title}
+                layout="position"
+                initial={{ opacity: 0, scale: 0.97 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.97 }}
+                transition={{ duration: 0.28, ease: "easeOut" }}
+                className={cn("h-full", (isFeatured || last || alone) && "md:col-span-2")}
+              >
+                <BlurFade inView className="h-full">
+                  <ProjectCard
+                    p={p}
+                    logo={p.logo}
+                    featured={isFeatured}
+                    wide={isFeatured || last || alone}
+                    eager={isFeatured}
+                  />
+                </BlurFade>
+              </motion.div>
+            );
+          })}
+        </AnimatePresence>
+      </motion.div>
     </div>
   );
 }

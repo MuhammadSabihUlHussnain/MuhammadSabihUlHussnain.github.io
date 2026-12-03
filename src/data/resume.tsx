@@ -178,9 +178,25 @@ export const DATA = {
     },
   ],
 
+  heroBuilds: [
+    "an AI analyst for TV stations",
+    "sonar object detectors",
+    "EV-charging security",
+    "a competition robot",
+  ],
+
+  filters: [
+    { id: "all", label: "All" },
+    { id: "ai", label: "AI and ML" },
+    { id: "hardware", label: "Hardware" },
+    { id: "web", label: "Web" },
+    { id: "research", label: "Research" },
+  ],
+
   featured: {
     id: "infalytics",
     title: "Infalytics",
+    categories: ["ai", "web"],
     kicker: "Founder · AI analytics for broadcasters",
     href: "https://infalytics.com",
     image: {
@@ -200,6 +216,8 @@ export const DATA = {
     {
       id: "sonar-detector",
       title: "Sonar Object Detector",
+      categories: ["ai", "research"],
+      tryIt: { href: "/sonar-detector/", title: "Sonar Object Detector demo", download: "38 MB" },
       logo: { src: "/logos/sonar-detector.svg", bare: true },
       dates: "Oct 2026 · Solo project",
       image: {
@@ -222,6 +240,7 @@ export const DATA = {
     {
       id: "faxbridge",
       title: "FaxBridge",
+      categories: ["ai"],
       logo: { src: "/logos/faxbridge.svg", bare: true },
       dates: "Nov 2026 · Hackathon project",
       summary:
@@ -236,6 +255,8 @@ export const DATA = {
     {
       id: "daybook",
       title: "Daybook",
+      categories: ["web", "ai"],
+      tryIt: { href: "/joplin-trends/?demo", title: "Daybook demo" },
       logo: { src: "/logos/daybook.svg", bare: true },
       dates: "Oct 2026 · Solo project",
       image: {
@@ -255,6 +276,7 @@ export const DATA = {
     {
       id: "mazevo",
       title: "Setup Planner for Mazévo",
+      categories: ["web"],
       logo: { src: "/logos/mazevo.png", bare: true },
       dates: "Oct 2026 · Solo project",
       summary:
@@ -266,6 +288,8 @@ export const DATA = {
     {
       id: "field-survey-drone",
       title: "Field Survey Drone",
+      categories: ["web"],
+      tryIt: { href: "/field-survey-drone/", title: "Field Survey Drone demo" },
       logo: { src: "/logos/field-survey-drone.svg", bare: true },
       dates: "Fall 2026 · Group project",
       image: {
@@ -288,6 +312,7 @@ export const DATA = {
     {
       id: "robot",
       title: "SoutheastCon 2027 robot",
+      categories: ["hardware"],
       logo: { src: "/logos/secon-robot.svg", bare: true },
       dates: "2026 to 2027 · In design and build",
       summary:
@@ -300,6 +325,7 @@ export const DATA = {
     {
       id: "spen-lab-site",
       title: "SPEN Lab website",
+      categories: ["web"],
       logo: { src: "/logos/spen-lab.png" },
       dates: "Feb 2026",
       image: {
