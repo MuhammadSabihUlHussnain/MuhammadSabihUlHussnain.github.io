@@ -217,7 +217,7 @@ export const DATA = {
       id: "sonar-detector",
       title: "Sonar Object Detector",
       categories: ["ai", "research"],
-      tryIt: { href: "/sonar-detector/", title: "Sonar Object Detector demo", download: "38 MB" },
+      tryIt: { href: `${SITE}/sonar-detector/`, title: "Sonar Object Detector demo", download: "38 MB" },
       logo: { src: "/logos/sonar-detector.svg", bare: true },
       dates: "Oct 2026 · Solo project",
       image: {
@@ -256,7 +256,7 @@ export const DATA = {
       id: "daybook",
       title: "Daybook",
       categories: ["web", "ai"],
-      tryIt: { href: "/joplin-trends/?demo", title: "Daybook demo" },
+      tryIt: { href: `${SITE}/joplin-trends/?demo`, title: "Daybook demo" },
       logo: { src: "/logos/daybook.svg", bare: true },
       dates: "Oct 2026 · Solo project",
       image: {
@@ -289,7 +289,7 @@ export const DATA = {
       id: "field-survey-drone",
       title: "Field Survey Drone",
       categories: ["web"],
-      tryIt: { href: "/field-survey-drone/", title: "Field Survey Drone demo" },
+      tryIt: { href: `${SITE}/field-survey-drone/`, title: "Field Survey Drone demo" },
       logo: { src: "/logos/field-survey-drone.svg", bare: true },
       dates: "Fall 2026 · Group project",
       image: {
