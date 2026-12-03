@@ -81,3 +81,16 @@ const FaxbridgeExplorer = dynamic(
 /** Each explorer loads its code and data only when its sheet is opened. */
 export const LazySonarExplorer = SonarExplorer;
 export const LazyFaxbridgeExplorer = FaxbridgeExplorer;
+
+const RobotViewer = dynamic(
+  () => import("@/components/interactive/robot-viewer").then((m) => m.RobotViewer),
+  { ssr: false, loading: loadingBox },
+);
+
+const RobotBudget = dynamic(
+  () => import("@/components/interactive/robot-budget").then((m) => m.RobotBudget),
+  { ssr: false, loading: loadingBox },
+);
+
+export const LazyRobotViewer = RobotViewer;
+export const LazyRobotBudget = RobotBudget;
