@@ -33,7 +33,7 @@
     btn.addEventListener('click', function () {
       var text = txt.textContent.trim();
       if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(function () { select(); ok(); }, fallback);
+        navigator.clipboard.writeText(text).then(ok, fallback);
       } else {
         fallback();
       }

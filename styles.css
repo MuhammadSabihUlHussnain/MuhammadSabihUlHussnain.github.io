@@ -16,7 +16,7 @@
   --live: #15703F;
   --font-sans: "IBM Plex Sans", "Plex Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
-  --fs-name: 2.125rem;  --lh-name: 1.1;
+  --fs-name: clamp(1.75rem, 8.6vw, 2.125rem);  --lh-name: 1.1;
   --fs-h2: 1.625rem;    --lh-h2: 1.2;
   --fs-h3: 1.1875rem;   --lh-h3: 1.3;
   --fs-lede: 1.25rem;   --lh-lede: 1.45;
@@ -41,7 +41,11 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html {
+  -webkit-text-size-adjust: 100%;
+  /* A focused link must not end up under the sticky bar (WCAG 2.4.11). */
+  scroll-padding-bottom: calc(var(--bar-h) + var(--space-4) + env(safe-area-inset-bottom, 0px));
+}
 body {
   margin: 0; background: var(--surface); color: var(--ink);
   font: 400 var(--fs-body)/var(--lh-body) var(--font-sans);
@@ -52,14 +56,18 @@ body {
 
 /* One column. The rule sits on the section, the padding on the wrapper,
    so the hairline matches the text width. */
-.wrap, main, footer {
+.wrap, footer {
   max-width: calc(var(--column) + 2 * var(--gutter)); margin-inline: auto;
   padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
   padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
 }
-main > section, .hero, .foot { padding-block: var(--section); border-top: 1px solid var(--line); }
-main > section:first-child { border-top: 0; }
-.hero { border-top: 0; border-bottom: 1px solid var(--line); padding-top: var(--space-12); padding-bottom: var(--space-12); }
+.wrap > section, .foot { padding-block: var(--section); border-top: 1px solid var(--line); }
+.wrap > section:first-child { border-top: 0; }
+.hero { padding-top: var(--space-12); padding-bottom: var(--space-12); }
+
+/* Infalytics is the thing on show, so it gets a flat full-width band. */
+.band { background: var(--surface-raised); border-block: 1px solid var(--line); }
+.band > .wrap { padding-block: var(--section); }
 
 h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
 h1, h2, h3 { font-weight: 600; text-wrap: balance; }
@@ -69,13 +77,16 @@ h3 { font-size: var(--fs-h3); line-height: var(--lh-h3); }
 h2 + *, h3 + * { margin-top: var(--space-3); }
 p + p { margin-top: var(--space-4); }
 p, li { max-width: var(--measure); }
-em, cite, i { font-style: normal; }
 .lede { font-size: var(--fs-lede); line-height: var(--lh-lede); margin-top: var(--space-6); }
-small, .small { font-size: var(--fs-small); line-height: var(--lh-small); color: var(--ink-muted); }
+.small { font-size: var(--fs-small); line-height: var(--lh-small); color: var(--ink-muted); }
 .muted { color: var(--ink-muted); }
 .nb { white-space: nowrap; }
+/* The name may wrap inside a span when text is scaled up. Otherwise it scrolls sideways. */
+h1 .nb { display: inline-block; white-space: normal; }
 .mono { font: 400 var(--fs-mono)/var(--lh-mono) var(--font-mono); overflow-wrap: anywhere; }
-.status::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: var(--space-2); border-radius: 50%; background: var(--live); }
+/* The dot hangs in the margin, so a second line starts under the text. */
+.status { position: relative; padding-left: calc(8px + var(--space-2)); text-wrap: balance; }
+.status::before { content: ""; position: absolute; left: 0; top: calc((var(--lh-mono) * 1em - 8px) / 2); width: 8px; height: 8px; border-radius: 50%; background: var(--live); }
 strong { font-weight: 600; }
 
 a { color: var(--signal); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
@@ -86,7 +97,7 @@ a:hover { color: var(--signal-hover); text-decoration-thickness: 2px; }
   display: inline-flex; align-items: center; justify-content: center; min-height: 48px;
   padding: 0 var(--space-6); border: 1px solid var(--signal); border-radius: var(--radius-sm);
   background: var(--signal); color: var(--on-signal);
-  font: 500 var(--fs-body)/1.2 var(--font-sans); text-align: center; text-decoration: none;
+  width: 100%; font: 500 var(--fs-body)/1.2 var(--font-sans); text-align: center; text-decoration: none;
   cursor: pointer; -webkit-appearance: none; appearance: none; transition: background-color .12s;
 }
 .btn:hover { background: var(--signal-hover); border-color: var(--signal-hover); color: var(--on-signal); }
@@ -94,7 +105,6 @@ a:hover { color: var(--signal-hover); text-decoration-thickness: 2px; }
 .btn-quiet:hover { background: transparent; border-color: var(--ink-muted); color: var(--ink); }
 /* Space stays reserved until the script shows the Copy button, so nothing shifts. */
 .btn[hidden] { display: inline-flex; visibility: hidden; }
-@media (max-width: 47.99em) { .btn { width: 100%; } }
 
 /* Skip link and screen-reader text */
 .skip { position: absolute; left: var(--space-3); top: -100px; z-index: 20; width: auto; }
@@ -104,7 +114,6 @@ a:hover { color: var(--signal-hover); text-decoration-thickness: 2px; }
 /* Hero */
 .hero-sub { margin-top: var(--space-4); }
 .avail { margin-top: var(--space-6); }
-.avail + .mono { margin-top: var(--space-1); }
 .cta { margin-top: var(--space-6); max-width: var(--measure); }
 .addr { margin-top: var(--space-3); color: var(--ink); user-select: all; -webkit-user-select: all; }
 .actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); margin-top: var(--space-3); }
@@ -112,8 +121,6 @@ a:hover { color: var(--signal-hover); text-decoration-thickness: 2px; }
 .links { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0 var(--space-6); margin-top: var(--space-3); }
 .links a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
 .hero .links { margin-top: var(--space-4); }
-.hint { margin-top: var(--space-2); }
-.hint:empty { margin: 0; }
 .cta > .btn { display: flex; }
 
 /* Infalytics */
@@ -127,7 +134,7 @@ a:hover { color: var(--signal-hover); text-decoration-thickness: 2px; }
 .rows > li { padding-block: var(--space-6); border-top: 1px solid var(--line); max-width: none; }
 .rows > li:last-child { padding-bottom: 0; }
 .rows h3 { margin-top: var(--space-1); }
-.rows p + p, .rows p + .links, .rows .links + p { margin-top: var(--space-2); }
+.rows p + p, .rows .links + p { margin-top: var(--space-2); }
 .rows .mono + .links, .rows p + .links { margin-top: var(--space-1); }
 .rows .cite { color: var(--ink); margin-top: var(--space-4); }
 
@@ -150,7 +157,8 @@ h2 + .skills { margin-top: var(--space-6); }
 }
 .bar .btn { display: flex; }
 /* The footer already shows the address, so on phones the bar carries the button. */
-@media (max-width: 47.99em) { .foot .btn-primary { display: none; } .foot .addr { margin-top: 0; } }
+.foot .btn-primary { display: none; }
+.foot .addr { margin-top: 0; }
 
 @media (min-width: 48em) {
   :root {
@@ -158,8 +166,12 @@ h2 + .skills { margin-top: var(--space-6); }
     --fs-body: 1.125rem; --fs-mono: .9375rem;
     --gutter: var(--space-8); --section: var(--space-24);
   }
+  html { scroll-padding-bottom: 0; }
   body { padding-bottom: 0; }
   .bar { display: none; }
+  .btn { width: auto; }
+  .foot .btn-primary { display: flex; width: fit-content; }
+  .foot .addr { margin-top: var(--space-3); }
   .hero { padding-top: var(--space-24); padding-bottom: var(--space-24); }
   .cta > .btn { width: fit-content; }
   .actions { display: flex; flex-wrap: wrap; }
