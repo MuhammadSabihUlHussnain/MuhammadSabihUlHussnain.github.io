@@ -1,0 +1,89 @@
+"use client";
+
+import { buttonVariants } from "@/components/ui/button";
+import { DATA } from "@/data/resume";
+import { cn } from "@/lib/utils";
+import { CheckIcon, CopyIcon, DownloadIcon, MailIcon } from "lucide-react";
+import { useRef, useState } from "react";
+
+export function ContactActions({ className, center = false }: { className?: string; center?: boolean }) {
+  const [copied, setCopied] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  async function copyEmail() {
+    const email = DATA.contact.email;
+    let ok = false;
+    try {
+      await navigator.clipboard.writeText(email);
+      ok = true;
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = email;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        ok = document.execCommand("copy");
+      } catch {
+        ok = false;
+      }
+      document.body.removeChild(ta);
+    }
+    if (ok) {
+      setCopied(true);
+      if (timer.current) clearTimeout(timer.current);
+      timer.current = setTimeout(() => setCopied(false), 2200);
+    }
+  }
+
+  return (
+    <div className={cn("flex w-full flex-col gap-3", className)}>
+      <a
+        href={DATA.contact.mailto}
+        className={cn(
+          buttonVariants({ size: "lg" }),
+          "h-12 w-full gap-2 rounded-xl bg-brand text-base font-semibold text-brand-foreground hover:bg-brand/90 sm:w-fit sm:px-8", center && "sm:self-center"
+        )}
+      >
+        <MailIcon className="size-5" aria-hidden />
+        Email me
+      </a>
+      <p className={cn("break-all font-mono text-sm text-muted-foreground sm:break-normal", center && "text-center")}>
+        {DATA.contact.email}
+      </p>
+      <div className={cn("grid grid-cols-2 gap-3 sm:flex", center && "sm:justify-center")}>
+        <button
+          type="button"
+          onClick={copyEmail}
+          className={cn(
+            buttonVariants({ variant: "outline" }),
+            "h-11 min-w-0 cursor-pointer gap-2 rounded-xl"
+          )}
+        >
+          {copied ? (
+            <CheckIcon className="size-4 text-green-600 dark:text-green-400" aria-hidden />
+          ) : (
+            <CopyIcon className="size-4" aria-hidden />
+          )}
+          {copied ? "Copied" : "Copy email"}
+        </button>
+        <a
+          href="/contact.vcf"
+          download
+          className={cn(
+            buttonVariants({ variant: "outline" }),
+            "h-11 gap-2 rounded-xl"
+          )}
+        >
+          <DownloadIcon className="size-4" aria-hidden />
+          Save contact
+        </a>
+      </div>
+      <p role="status" aria-live="polite" className="sr-only">
+        {copied ? "Email address copied" : ""}
+      </p>
+    </div>
+  );
+}
