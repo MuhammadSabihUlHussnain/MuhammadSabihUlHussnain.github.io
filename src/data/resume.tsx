@@ -359,6 +359,7 @@ export const DATA = {
       id: "heal-sole",
       title: "Heal Sole",
       line: "2026",
+      page: { label: "Explore the paper", href: "/research/heal-sole/" },
       summary:
         "A smart insole for physiological monitoring and ankle rehabilitation. I did most of the electronics integration and fabrication.",
       more: [

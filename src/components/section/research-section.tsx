@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import BlurFade from "@/components/magicui/blur-fade";
 import { Disclosure } from "@/components/section/disclosure";
 import { SectionTitle, Tags } from "@/components/section/links";
@@ -12,6 +14,7 @@ type Research = {
   more?: readonly string[];
   tags?: readonly string[];
   citation?: string;
+  page?: { label: string; href: string };
 };
 
 export default function ResearchSection() {
@@ -42,6 +45,15 @@ export default function ResearchSection() {
                   <p key={m}>{m}</p>
                 ))}
               </Disclosure>
+            ) : null}
+            {r.page ? (
+              <Link
+                href={r.page.href}
+                className="inline-flex min-h-11 w-fit items-center gap-2 rounded-xl bg-brand px-4 text-sm font-semibold text-brand-foreground transition-colors hover:bg-brand/90"
+              >
+                {r.page.label}
+                <ArrowRight className="size-4" aria-hidden />
+              </Link>
             ) : null}
             {r.citation ? (
               <p className="border-l-2 border-brand/50 pl-3 text-xs leading-relaxed text-muted-foreground">
