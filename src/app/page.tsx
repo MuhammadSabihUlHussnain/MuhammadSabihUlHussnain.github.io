@@ -13,11 +13,11 @@ import { DATA } from "@/data/resume";
 
 const D = 0.04;
 
-// Only numbers that already appear on this page.
+// Public numbers only (from the GitHub profile README and this page).
 const stats = [
-  { value: DATA.projects.length + 1, label: "projects shown" },
-  { value: 8566, label: "sonar test images" },
-  { value: DATA.research.filter((r) => "citation" in r).length, label: "accepted paper" },
+  { value: 65735, label: "sonar images trained on" },
+  { value: 13, label: "public datasets combined" },
+  { value: DATA.research.filter((r) => "citation" in r).length, label: "IEEE paper accepted" },
 ];
 
 export default function Page() {
