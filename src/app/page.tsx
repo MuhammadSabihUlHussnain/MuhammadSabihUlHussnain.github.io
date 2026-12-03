@@ -13,10 +13,10 @@ import { DATA } from "@/data/resume";
 
 const D = 0.04;
 
-// Public numbers only (from the GitHub profile README and this page).
+// Public numbers only (from the sonar-detector README and this page).
 const stats = [
-  { value: 65735, label: "sonar images trained on" },
-  { value: 13, label: "public datasets combined" },
+  { value: 65735, label: "images in my sonar dataset" },
+  { value: 9, label: "public sonar datasets combined" },
   { value: DATA.research.filter((r) => "citation" in r).length, label: "IEEE paper accepted" },
 ];
 
