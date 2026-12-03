@@ -142,7 +142,7 @@ export const DATA = {
   projects: [
     {
       title: "Sonar Object Detector",
-      logo: { initials: "SO" },
+      logo: { src: "/logos/sonar-detector.svg", bare: true },
       dates: "Oct 2026 · Solo project",
       description: [
         "Finds objects in sonar images, in your browser. Images never leave your device.",
@@ -205,7 +205,7 @@ export const DATA = {
     },
     {
       title: "SoutheastCon 2027 robot",
-      logo: { initials: "SC" },
+      logo: { src: "/logos/secon-robot.svg", bare: true },
       dates: "2026 to 2027 · In design and build",
       description: [
         "A robot for the IEEE SoutheastCon 2027 \u201cStock Car Race\u201d hardware competition, to be held on April 17, 2027. It is still in design and build.",
