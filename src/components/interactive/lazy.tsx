@@ -61,3 +61,23 @@ export function LazyDwcExplainer() {
     </div>
   );
 }
+
+const loadingBox = () => (
+  <p role="status" className="p-6 text-sm text-muted-foreground">
+    Loading.
+  </p>
+);
+
+const SonarExplorer = dynamic(
+  () => import("@/components/interactive/sonar-explorer").then((m) => m.SonarExplorer),
+  { ssr: false, loading: loadingBox },
+);
+
+const FaxbridgeExplorer = dynamic(
+  () => import("@/components/interactive/faxbridge-explorer").then((m) => m.FaxbridgeExplorer),
+  { ssr: false, loading: loadingBox },
+);
+
+/** Each explorer loads its code and data only when its sheet is opened. */
+export const LazySonarExplorer = SonarExplorer;
+export const LazyFaxbridgeExplorer = FaxbridgeExplorer;

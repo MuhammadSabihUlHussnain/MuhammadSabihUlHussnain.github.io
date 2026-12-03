@@ -6,7 +6,7 @@ import { LinkRow, SectionTitle, Tags } from "@/components/section/links";
 import { LogoTile, type Logo } from "@/components/section/logo-tile";
 import { DATA } from "@/data/resume";
 import { DemoSheet } from "@/components/interactive/demo-sheet";
-import { LazyInfalyticsDemo } from "@/components/interactive/lazy";
+import { LazyFaxbridgeExplorer, LazyInfalyticsDemo, LazySonarExplorer } from "@/components/interactive/lazy";
 import { cn } from "@/lib/utils";
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
@@ -120,13 +120,42 @@ function ProjectCard({
           </Disclosure>
         ) : null}
 
-        {p.links.length || p.tryIt ? (
+        {p.links.length || p.tryIt || p.id === "faxbridge" || p.id === "mazevo" ? (
           <div className="mt-auto flex flex-wrap gap-2 pt-1">
             {p.tryIt ? (
               <DemoSheet
                 href={p.tryIt.href}
                 title={p.tryIt.title}
                 download={p.tryIt.download}
+                projectTitle={p.title}
+              />
+            ) : null}
+            {p.id === "sonar-detector" ? (
+              <DemoSheet
+                variant="secondary"
+                label="Explore the results"
+                title="Sonar Object Detector results"
+                projectTitle={p.title}
+              >
+                <LazySonarExplorer />
+              </DemoSheet>
+            ) : null}
+            {p.id === "faxbridge" ? (
+              <DemoSheet
+                label="Try the fax desk"
+                title="FaxBridge fax desk demo"
+                note="Demo faxes. Fictional patients."
+                projectTitle={p.title}
+              >
+                <LazyFaxbridgeExplorer />
+              </DemoSheet>
+            ) : null}
+            {p.id === "mazevo" ? (
+              <DemoSheet
+                href="/play/mazevo/report.html?demo"
+                label="Try the demo"
+                title="Setup Planner demo"
+                note="Made-up sample data. Not real bookings."
                 projectTitle={p.title}
               />
             ) : null}

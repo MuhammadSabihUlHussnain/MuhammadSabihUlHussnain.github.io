@@ -1,23 +1,33 @@
 "use client";
 
 import { ArrowUpRightIcon, PlayIcon, XIcon } from "lucide-react";
-import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
 
 /**
  * "Try it here": opens the same-origin demo in a native modal <dialog>.
  * The browser handles the focus trap, Esc, the inert page behind it and
- * focus return. The iframe is created only while the dialog is open.
+ * focus return. The content is created only while the dialog is open: an
+ * iframe when `href` is given, or the React `children` (for example a
+ * lazy-loaded explorer) otherwise.
  */
 export function DemoSheet({
   href,
   title,
   download,
   projectTitle,
+  label = "Try it here",
+  children,
+  variant = "primary",
+  note,
 }: {
-  href: string;
+  href?: string;
   title: string;
   download?: string;
   projectTitle: string;
+  label?: string;
+  children?: ReactNode;
+  variant?: "primary" | "secondary";
+  note?: string;
 }) {
   const [open, setOpen] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -51,11 +61,15 @@ export function DemoSheet({
         ref={opener}
         type="button"
         onClick={() => setOpen(true)}
-        className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-xl bg-brand px-4 text-left text-sm font-semibold text-brand-foreground transition-colors hover:bg-brand/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+        className={
+          variant === "primary"
+            ? "inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-xl bg-brand px-4 text-left text-sm font-semibold text-brand-foreground transition-colors hover:bg-brand/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            : "inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-xl border border-brand px-4 text-left text-sm font-semibold text-brand transition-colors hover:bg-brand/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+        }
       >
         <PlayIcon className="size-4 shrink-0" aria-hidden />
         <span>
-          Try it here
+          {label}
           {download ? <span className="font-normal"> (downloads {download})</span> : null}
           <span className="sr-only"> for {projectTitle}</span>
         </span>
@@ -79,7 +93,7 @@ export function DemoSheet({
                 type="button"
                 onClick={close}
                 autoFocus
-                aria-label="Close demo"
+                aria-label={children ? "Close" : "Close demo"}
                 className="inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-xl border bg-background transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-brand"
               >
                 <XIcon className="size-5" aria-hidden />
@@ -90,6 +104,7 @@ export function DemoSheet({
               >
                 {title}
               </h2>
+              {href ? (
               <a
                 href={href}
                 target="_blank"
@@ -100,23 +115,33 @@ export function DemoSheet({
                 <ArrowUpRightIcon className="size-4" aria-hidden />
                 <span className="sr-only min-[380px]:hidden">Open in a new tab</span>
               </a>
-            </div>
-            <div className="relative min-h-0 flex-1 bg-muted/40">
-              {!loaded ? (
-                <p
-                  role="status"
-                  className="absolute inset-0 flex items-center justify-center px-6 text-center text-sm text-muted-foreground"
-                >
-                  Loading the demo{download ? `. It downloads ${download}.` : "."}
-                </p>
               ) : null}
-              <iframe
-                src={href}
-                title={title}
-                onLoad={() => setLoaded(true)}
-                className="absolute inset-0 size-full border-0 bg-background"
-              />
             </div>
+            {note ? (
+              <p className="shrink-0 border-b bg-muted px-4 py-2 text-center text-xs font-medium">{note}</p>
+            ) : null}
+            {href ? (
+              <div className="relative min-h-0 flex-1 bg-muted/40">
+                {!loaded ? (
+                  <p
+                    role="status"
+                    className="absolute inset-0 flex items-center justify-center px-6 text-center text-sm text-muted-foreground"
+                  >
+                    Loading the demo{download ? `. It downloads ${download}.` : "."}
+                  </p>
+                ) : null}
+                <iframe
+                  src={href}
+                  title={title}
+                  onLoad={() => setLoaded(true)}
+                  className="absolute inset-0 size-full border-0 bg-background"
+                />
+              </div>
+            ) : (
+              <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain bg-background">
+                {children}
+              </div>
+            )}
           </div>
         ) : null}
       </dialog>
