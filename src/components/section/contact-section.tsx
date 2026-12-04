@@ -1,4 +1,5 @@
 import { ContactActions } from "@/components/section/contact-actions";
+import { ReachMeForm } from "@/components/section/reach-me-form";
 import { DATA } from "@/data/resume";
 
 export default function ContactSection() {
@@ -31,6 +32,8 @@ export default function ContactSection() {
             </li>
           ))}
         </ul>
+        <div aria-hidden className="h-px w-full max-w-md bg-border" />
+        <ReachMeForm />
       </div>
     </div>
   );
