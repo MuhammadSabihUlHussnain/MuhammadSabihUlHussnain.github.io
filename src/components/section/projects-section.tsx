@@ -6,7 +6,13 @@ import { LinkRow, SectionTitle, Tags } from "@/components/section/links";
 import { LogoTile, type Logo } from "@/components/section/logo-tile";
 import { DATA } from "@/data/resume";
 import { DemoSheet } from "@/components/interactive/demo-sheet";
-import { LazyFaxbridgeExplorer, LazyInfalyticsDemo, LazySonarExplorer } from "@/components/interactive/lazy";
+import {
+  LazyFaxbridgeExplorer,
+  LazyInfalyticsDemo,
+  LazyRobotBudget,
+  LazyRobotViewer,
+  LazySonarExplorer,
+} from "@/components/interactive/lazy";
 import { cn } from "@/lib/utils";
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
@@ -120,7 +126,7 @@ function ProjectCard({
           </Disclosure>
         ) : null}
 
-        {p.links.length || p.tryIt || p.id === "faxbridge" || p.id === "mazevo" ? (
+        {p.links.length || p.tryIt || p.id === "faxbridge" || p.id === "mazevo" || p.id === "robot" ? (
           <div className="mt-auto flex flex-wrap gap-2 pt-1">
             {p.tryIt ? (
               <DemoSheet
@@ -149,6 +155,21 @@ function ProjectCard({
               >
                 <LazyFaxbridgeExplorer />
               </DemoSheet>
+            ) : null}
+            {p.id === "robot" ? (
+              <>
+                <DemoSheet label="See the 3D model" title="SoutheastCon 2027 robot, 3D model" projectTitle={p.title}>
+                  <LazyRobotViewer />
+                </DemoSheet>
+                <DemoSheet
+                  variant="secondary"
+                  label="Parts and budget"
+                  title="SoutheastCon 2027 robot, parts and budget"
+                  projectTitle={p.title}
+                >
+                  <LazyRobotBudget />
+                </DemoSheet>
+              </>
             ) : null}
             {p.id === "mazevo" ? (
               <DemoSheet

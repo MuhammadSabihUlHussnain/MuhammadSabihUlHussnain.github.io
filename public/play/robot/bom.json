@@ -1,0 +1,366 @@
+{
+ "cap": 500,
+ "total": 441.5,
+ "categories": {
+  "sensing": 103.0,
+  "compute": 96.5,
+  "power": 85.0,
+  "drive": 74.0,
+  "structure": 46.0,
+  "wiring": 25.0,
+  "actuators": 12.0
+ },
+ "items": [
+  {
+   "id": "C1",
+   "name": "Raspberry Pi Zero 2 WH (pre-soldered header)",
+   "qty": 1,
+   "unit": 18.0,
+   "total": 18.0,
+   "category": "compute",
+   "vendor": "PiShop / Adafruit"
+  },
+  {
+   "id": "C2",
+   "name": "Raspberry Pi Camera Module 3 Wide",
+   "qty": 1,
+   "unit": 35.0,
+   "total": 35.0,
+   "category": "compute",
+   "vendor": "PiShop / Adafruit"
+  },
+  {
+   "id": "C3",
+   "name": "Pi Zero camera ribbon 300 mm (22-pin to 15-pin)",
+   "qty": 1,
+   "unit": 4.0,
+   "total": 4.0,
+   "category": "compute",
+   "vendor": "PiShop"
+  },
+  {
+   "id": "C4",
+   "name": "microSD 32 GB A1",
+   "qty": 1,
+   "unit": 8.0,
+   "total": 8.0,
+   "category": "compute",
+   "vendor": "Amazon"
+  },
+  {
+   "id": "C5",
+   "name": "Teensy 4.1 (no ethernet)",
+   "qty": 1,
+   "unit": 31.5,
+   "total": 31.5,
+   "category": "compute",
+   "vendor": "PJRC"
+  },
+  {
+   "id": "D1",
+   "name": "JGA25-370 12 V 280 rpm gearmotor with hall encoder (6-pin)",
+   "qty": 2,
+   "unit": 14.0,
+   "total": 28.0,
+   "category": "drive",
+   "vendor": "Amazon"
+  },
+  {
+   "id": "D2",
+   "name": "25 mm gearmotor L-bracket (steel, with screws)",
+   "qty": 2,
+   "unit": 3.0,
+   "total": 6.0,
+   "category": "drive",
+   "vendor": "Amazon"
+  },
+  {
+   "id": "D3",
+   "name": "Pololu wheel 80x10 mm pair",
+   "qty": 1,
+   "unit": 10.0,
+   "total": 10.0,
+   "category": "drive",
+   "vendor": "Pololu"
+  },
+  {
+   "id": "D4",
+   "name": "Pololu universal aluminum mounting hub 4 mm pair",
+   "qty": 1,
+   "unit": 8.0,
+   "total": 8.0,
+   "category": "drive",
+   "vendor": "Pololu"
+  },
+  {
+   "id": "D5",
+   "name": "Ball caster 3/4 in metal ball",
+   "qty": 3,
+   "unit": 4.0,
+   "total": 12.0,
+   "category": "drive",
+   "vendor": "Pololu"
+  },
+  {
+   "id": "D6",
+   "name": "Cytron MDD3A dual motor driver",
+   "qty": 1,
+   "unit": 10.0,
+   "total": 10.0,
+   "category": "drive",
+   "vendor": "Cytron / Amazon"
+  },
+  {
+   "id": "S1",
+   "name": "VL53L1X ToF breakout (with XSHUT pin)",
+   "qty": 6,
+   "unit": 8.0,
+   "total": 48.0,
+   "category": "sensing",
+   "vendor": "Amazon"
+  },
+  {
+   "id": "S2",
+   "name": "Adafruit BNO085 9-DoF IMU",
+   "qty": 1,
+   "unit": 25.0,
+   "total": 25.0,
+   "category": "sensing",
+   "vendor": "Adafruit"
+  },
+  {
+   "id": "S3",
+   "name": "Pololu QTR-8RC reflectance array",
+   "qty": 1,
+   "unit": 10.0,
+   "total": 10.0,
+   "category": "sensing",
+   "vendor": "Pololu"
+  },
+  {
+   "id": "S4",
+   "name": "Pololu QTR-MD-02RC (2-channel)",
+   "qty": 2,
+   "unit": 5.0,
+   "total": 10.0,
+   "category": "sensing",
+   "vendor": "Pololu"
+  },
+  {
+   "id": "S5",
+   "name": "TCS34725 colour sensor breakout",
+   "qty": 1,
+   "unit": 8.0,
+   "total": 8.0,
+   "category": "sensing",
+   "vendor": "Amazon"
+  },
+  {
+   "id": "S6",
+   "name": "Micro switch with lever (KW10 class)",
+   "qty": 2,
+   "unit": 1.0,
+   "total": 2.0,
+   "category": "sensing",
+   "vendor": "Amazon"
+  },
+  {
+   "id": "A1",
+   "name": "MG90S metal-gear micro servo",
+   "qty": 3,
+   "unit": 4.0,
+   "total": 12.0,
+   "category": "actuators",
+   "vendor": "Amazon"
+  },
+  {
+   "id": "P1",
+   "name": "3S LiPo 1300 mAh 11.1 V, XT60",
+   "qty": 1,
+   "unit": 20.0,
+   "total": 20.0,
+   "category": "power",
+   "vendor": "Amazon"
+  },
+  {
+   "id": "P2",
+   "name": "Pololu 5 V 3.2 A step-down D36V28F5",
+   "qty": 1,
+   "unit": 15.0,
+   "total": 15.0,
+   "category": "power",
+   "vendor": "Pololu"
+  },
+  {
+   "id": "P3",
+   "name": "Pololu 3.3 V 0.5 A step-down D24V5F3",
+   "qty": 1,
+   "unit": 5.0,
+   "total": 5.0,
+   "category": "power",
+   "vendor": "Pololu"
+  },
+  {
+   "id": "P4",
+   "name": "Pololu 6 V 2.5 A step-down D24V22F6",
+   "qty": 1,
+   "unit": 12.0,
+   "total": 12.0,
+   "category": "power",
+   "vendor": "Pololu"
+  },
+  {
+   "id": "P5",
+   "name": "Pololu Big MOSFET slide switch w/ reverse protection (MP)",
+   "qty": 1,
+   "unit": 9.0,
+   "total": 9.0,
+   "category": "power",
+   "vendor": "Pololu"
+  },
+  {
+   "id": "P6",
+   "name": "E-stop 22 mm latching mushroom, 1 NC",
+   "qty": 1,
+   "unit": 8.0,
+   "total": 8.0,
+   "category": "power",
+   "vendor": "Amazon"
+  },
+  {
+   "id": "P7",
+   "name": "ATO inline fuse holder 18 AWG + 7.5 A blade fuses",
+   "qty": 1,
+   "unit": 4.0,
+   "total": 4.0,
+   "category": "power",
+   "vendor": "Amazon"
+  },
+  {
+   "id": "P8",
+   "name": "Rocker switch 20 A DC",
+   "qty": 1,
+   "unit": 3.0,
+   "total": 3.0,
+   "category": "power",
+   "vendor": "Amazon"
+  },
+  {
+   "id": "P9",
+   "name": "16 mm momentary pushbutton (START)",
+   "qty": 1,
+   "unit": 3.0,
+   "total": 3.0,
+   "category": "power",
+   "vendor": "Amazon"
+  },
+  {
+   "id": "P10",
+   "name": "XT60 connector pairs (with shells)",
+   "qty": 2,
+   "unit": 1.5,
+   "total": 3.0,
+   "category": "power",
+   "vendor": "Amazon"
+  },
+  {
+   "id": "P11",
+   "name": "LiPo voltage alarm (1-8S)",
+   "qty": 1,
+   "unit": 3.0,
+   "total": 3.0,
+   "category": "power",
+   "vendor": "Amazon"
+  },
+  {
+   "id": "W1",
+   "name": "Passives: resistors 330R/2.2k/4.7k/10k/20k/30k, caps 100n/100u/470u, green LED",
+   "qty": 1,
+   "unit": 4.0,
+   "total": 4.0,
+   "category": "wiring",
+   "vendor": "DigiKey / Amazon"
+  },
+  {
+   "id": "W2",
+   "name": "Perfboard 5x7 cm x2 (Teensy carrier + power board) + 5.08 mm screw terminals",
+   "qty": 1,
+   "unit": 5.0,
+   "total": 5.0,
+   "category": "wiring",
+   "vendor": "Amazon"
+  },
+  {
+   "id": "W3",
+   "name": "JST-PH/XH + Dupont connector kit with crimps",
+   "qty": 1,
+   "unit": 8.0,
+   "total": 8.0,
+   "category": "wiring",
+   "vendor": "Amazon"
+  },
+  {
+   "id": "W4",
+   "name": "Silicone wire set 18/22/26 AWG",
+   "qty": 1,
+   "unit": 8.0,
+   "total": 8.0,
+   "category": "wiring",
+   "vendor": "Amazon"
+  },
+  {
+   "id": "M1",
+   "name": "PETG filament used (~0.3 kg of a 1 kg spool)",
+   "qty": 1,
+   "unit": 6.0,
+   "total": 6.0,
+   "category": "structure",
+   "vendor": "Amazon"
+  },
+  {
+   "id": "M2",
+   "name": "3 mm birch plywood sheets 12 x 12 in (decks + skirt)",
+   "qty": 4,
+   "unit": 3.0,
+   "total": 12.0,
+   "category": "structure",
+   "vendor": "Hobby store"
+  },
+  {
+   "id": "M3",
+   "name": "3 mm acrylic offcut (flag panel)",
+   "qty": 1,
+   "unit": 3.0,
+   "total": 3.0,
+   "category": "structure",
+   "vendor": "Hobby store"
+  },
+  {
+   "id": "M4",
+   "name": "M3 screw/nut/standoff kit",
+   "qty": 1,
+   "unit": 12.0,
+   "total": 12.0,
+   "category": "structure",
+   "vendor": "Amazon"
+  },
+  {
+   "id": "M5",
+   "name": "M3 heat-set inserts (M3 x 5.7 mm) pack",
+   "qty": 1,
+   "unit": 8.0,
+   "total": 8.0,
+   "category": "structure",
+   "vendor": "Amazon"
+  },
+  {
+   "id": "M6",
+   "name": "Velcro battery strap + vinyl ACM-IEEE logo sticker",
+   "qty": 1,
+   "unit": 5.0,
+   "total": 5.0,
+   "category": "structure",
+   "vendor": "Amazon"
+  }
+ ]
+}
