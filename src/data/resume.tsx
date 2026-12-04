@@ -75,7 +75,7 @@ export const DATA = {
       summary:
         "I work with Dr. Ahmed Sherif on wearable sensing, IoT prototypes, sonar and EV-charging security. I also maintain the lab website.",
       see: {
-        before: "My research on EV-charging authentication is under",
+        before: "My sonar shipwreck research is under",
         label: "Research",
         href: "#research",
       },
@@ -165,10 +165,10 @@ export const DATA = {
       logo: { initials: "OV" },
     },
     {
-      title: "EV-charging security research, SPEN Lab",
-      line: "Authentication for roads that charge cars while they drive. Paper in preparation.",
-      href: "#research",
-      logo: { initials: "EV" },
+      title: "Sonar shipwreck research, SPEN Lab",
+      line: "Training vision models to find shipwrecks in side-scan sonar images.",
+      href: "#sonar-research",
+      logo: { src: "/logos/sonar-detector.svg", bare: true },
     },
     {
       title: "SoutheastCon 2027 robot",
@@ -344,17 +344,19 @@ export const DATA = {
 
   research: [
     {
-      id: "dwc",
-      title:
-        "Ticket-Based Indexed Mutual Authentication for Dynamic Wireless EV Charging",
-      line: "M. S. Ul Hussnain, H. Ahmed, and M. Manzoor. In preparation.",
-      page: { label: "Explore the work", href: "/research/dwc/" },
+      id: "sonar-research",
+      title: "Shipwreck Detection in Side-Scan Sonar",
+      line: "SPEN Lab, 2026 \u00b7 In progress",
+      page: { label: "See the detector", href: "#sonar-detector" },
       summary:
-        "Dynamic wireless charging puts charging pads in the road, so an electric vehicle charges while it drives. The car and each pad must prove who they are to each other in a few milliseconds, many times a minute.",
+        "Side-scan sonar maps the seabed with sound. I train vision models to find shipwrecks in those images.",
       more: [
-        "I do this work in Dr. Ahmed Sherif's Security and Privacy of Emerging Networks (SPEN) Lab. My part is the code, the benchmarks and the hardware tests. I implemented the protocol in Python, wrote its test suite, and run it on a Raspberry Pi to measure how it performs on real hardware.",
+        "I do this work in Dr. Ahmed Sherif's SPEN Lab. My baseline is YOLO26s, trained on 65,735 images from 9 public sonar datasets.",
+        "Over all classes it scores 0.80 mAP50. Ships score only 0.33, and that gap is what I am working on.",
+        "In the shipwreck dataset, the test wrecks come from 13 sites that never appear in training. So the model must find wrecks in places it has not seen.",
+        "Next, I compare RF-DETR-M with the baseline, using 10-fold grouped cross-validation on Kaggle.",
       ],
-      tags: ["Python", "Cryptography", "Raspberry Pi", "Benchmarking"],
+      tags: ["YOLO26", "RF-DETR", "Computer vision", "Kaggle"],
     },
     {
       id: "heal-sole",

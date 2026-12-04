@@ -39,25 +39,11 @@ const InfalyticsDemo = dynamic(
   { ssr: false, loading: () => <Placeholder className="h-[36rem] sm:h-[30rem]" /> },
 );
 
-const DwcExplainer = dynamic(
-  () => import("@/components/interactive/dwc-explainer").then((m) => m.DwcExplainer),
-  { ssr: false, loading: () => <Placeholder className="h-[12rem]" /> },
-);
-
 export function LazyInfalyticsDemo() {
   const [ref, near] = useNearView<HTMLDivElement>();
   return (
     <div ref={ref} className="h-[36rem] sm:h-[30rem]">
       {near ? <InfalyticsDemo /> : <Placeholder className="h-full" />}
-    </div>
-  );
-}
-
-export function LazyDwcExplainer() {
-  const [ref, near] = useNearView<HTMLDivElement>();
-  return (
-    <div ref={ref} className="min-h-[12rem]">
-      {near ? <DwcExplainer /> : <Placeholder className="h-[12rem]" />}
     </div>
   );
 }

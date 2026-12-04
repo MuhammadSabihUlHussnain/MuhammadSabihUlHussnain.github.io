@@ -3,7 +3,6 @@ import { ArrowRight } from "lucide-react";
 import BlurFade from "@/components/magicui/blur-fade";
 import { Disclosure } from "@/components/section/disclosure";
 import { SectionTitle, Tags } from "@/components/section/links";
-import { LazyDwcExplainer } from "@/components/interactive/lazy";
 import { DATA } from "@/data/resume";
 
 type Research = {
@@ -37,7 +36,6 @@ export default function ResearchSection() {
               </p>
             </div>
             <p className="text-[15px] leading-relaxed text-foreground/85">{r.summary}</p>
-            {r.id === "dwc" ? <LazyDwcExplainer /> : null}
             {r.tags ? <Tags items={r.tags} /> : null}
             {r.more?.length ? (
               <Disclosure label={r.title}>
