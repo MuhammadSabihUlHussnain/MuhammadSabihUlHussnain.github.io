@@ -348,6 +348,7 @@ export const DATA = {
       title:
         "Ticket-Based Indexed Mutual Authentication for Dynamic Wireless EV Charging",
       line: "M. S. Ul Hussnain, H. Ahmed, and M. Manzoor. In preparation.",
+      page: { label: "Explore the work", href: "/research/dwc/" },
       summary:
         "Dynamic wireless charging puts charging pads in the road, so an electric vehicle charges while it drives. The car and each pad must prove who they are to each other in a few milliseconds, many times a minute.",
       more: [
